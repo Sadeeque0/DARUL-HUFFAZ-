@@ -75,7 +75,7 @@ a{color:inherit}.top{background:linear-gradient(120deg,var(--deep),var(--green2)
 <div class="field"><label for="age">Age *</label><input id="age" name="age" type="number" min="3" max="100" required placeholder="Your age"></div>
 <div class="field"><label for="country">Country *</label><input id="country" name="country" required value="Nigeria"></div>
 <div class="field"><label for="phone">Phone Number *</label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" pattern="[0-9]{7,14}" required placeholder="Enter phone number (max. 14 digits)"><span class="hint">Enter numbers only. Maximum 14 digits.</span></div>
-<div class="field"><label for="email">Email Address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
+<div class="field"><label for="email">Email Address (Optional)</label><input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
 <div class="field"><label for="course">Course *</label><select id="course" name="course" required><option value="">Choose a course</option><option>Qur’an Memorisation (Hifz)</option><option>Qur’an Recitation</option><option>Qur’an Reading (Beginner)</option></select></div>
 <div class="field"><label for="photo">Passport Photograph *</label><input id="photo" name="photo" type="file" accept="image/*" required><span class="hint">Choose a clear JPG or PNG image. A preview will appear below.</span><img id="photoPreview" class="photo-preview" alt="Selected student passport preview"></div>
 <div class="field full"><label for="address">Residential Address *</label><textarea id="address" name="address" rows="3" required placeholder="Enter your full address"></textarea></div>
@@ -84,7 +84,7 @@ a{color:inherit}.top{background:linear-gradient(120deg,var(--deep),var(--green2)
 </form>
 <div id="codeStep" class="hidden">
 <div class="codebox"><div class="icon" style="margin:0 auto 12px">⌑</div><h3 style="margin:0 0 7px">Enter Your Confirmation Code</h3><p style="font-size:12px;color:#748477;line-height:1.7;margin:0">Enter the registration code provided by the academy administrator to complete your application.</p>
-<div class="field"><label for="confirmCode">Confirmation Code *</label><input id="confirmCode" placeholder="ENTER YOUR CODE" maxlength="32" autocomplete="off"></div>
+<div class="field"><label for="confirmCode">Confirmation Code *</label><input id="confirmCode" placeholder="ENTER YOUR CODE" maxlength="32" autocomplete="off" required></div>
 <button class="btn btn-green" style="width:100%" id="submitRegistration">REGISTER NOW</button>
 </div>
 <div class="notice"><strong>Registration activation pending</strong>The registration screens are ready, but the academy's secure database and administrator-issued confirmation codes have not yet been connected. No application or photograph will be uploaded or saved until that connection is completed.</div>
