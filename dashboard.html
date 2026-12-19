@@ -74,8 +74,9 @@ a{color:inherit}.top{background:linear-gradient(120deg,var(--deep),var(--green2)
 <div class="field"><label for="gender">Gender *</label><select id="gender" name="gender" required><option value="">Select gender</option><option>Male</option><option>Female</option></select></div>
 <div class="field"><label for="age">Age *</label><input id="age" name="age" type="number" min="3" max="100" required placeholder="Your age"></div>
 <div class="field"><label for="country">Country *</label><input id="country" name="country" required value="Nigeria"></div>
+<div class="field"><label for="phone">Phone Number *</label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" pattern="[0-9]{7,14}" required placeholder="Enter phone number (max. 14 digits)"><span class="hint">Enter numbers only. Maximum 14 digits.</span></div>
 <div class="field"><label for="email">Email Address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
-<div class="field"><label for="course">Course *</label><select id="course" name="course" required><option value="">Choose a course</option><option>Qur’an Memorisation (Hifz)</option><option>Qur’an Recitation</option><option>Tajweed</option><option>Qur’an Reading (Beginner)</option><option>Islamic Studies</option></select></div>
+<div class="field"><label for="course">Course *</label><select id="course" name="course" required><option value="">Choose a course</option><option>Qur’an Memorisation (Hifz)</option><option>Qur’an Recitation</option><option>Qur’an Reading (Beginner)</option></select></div>
 <div class="field"><label for="photo">Passport Photograph *</label><input id="photo" name="photo" type="file" accept="image/*" required><span class="hint">Choose a clear JPG or PNG image. A preview will appear below.</span><img id="photoPreview" class="photo-preview" alt="Selected student passport preview"></div>
 <div class="field full"><label for="address">Residential Address *</label><textarea id="address" name="address" rows="3" required placeholder="Enter your full address"></textarea></div>
 </div>
@@ -109,6 +110,7 @@ $('toDetails').addEventListener('click',()=>{if(!$('agree').checked){$('rulesMes
 $('detailsStep').addEventListener('submit',e=>{e.preventDefault();if(!$('detailsStep').reportValidity())return;showStep(2)});
 $('backDetails').addEventListener('click',()=>showStep(1));
 $('submitRegistration').addEventListener('click',()=>{const code=$('confirmCode').value.trim();if(!code){$('confirmCode').focus();$('message').textContent='Please enter the confirmation code provided by the academy.';$('message').classList.remove('hidden');return}$('message').innerHTML='<strong>Online registration is not active yet.</strong>Your details have not been submitted. The secure database and administrator-issued code verification must be connected first. Please contact the academy administrator for assistance.';$('message').classList.remove('hidden')});
+$('phone').addEventListener('input',()=>{$('phone').value=$('phone').value.replace(/[^0-9]/g,'').slice(0,14)});
 $('photo').addEventListener('change',()=>{const file=$('photo').files&&$('photo').files[0];const preview=$('photoPreview');if(!file){preview.removeAttribute('src');preview.style.display='none';return}if(!file.type.startsWith('image/')){preview.style.display='none';$('photo').value='';alert('Please select an image file.');return}const reader=new FileReader();reader.onload=event=>{preview.src=event.target.result;preview.style.display='block'};reader.readAsDataURL(file)});
 $('year').textContent=new Date().getFullYear();
 </script>
