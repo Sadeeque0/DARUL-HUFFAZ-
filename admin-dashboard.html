@@ -72,18 +72,20 @@ $('closeProfile').onclick=()=>$('profileModal').classList.remove('show');$('prof
 $('searchBtn').onclick=()=>loadStudents($('studentSearch').value.trim());$('loadMore').onclick=()=>loadStudents(currentQuery,true);$('studentSearch').addEventListener('keydown',e=>{if(e.key==='Enter')loadStudents(e.target.value.trim())});
 let knownCodeValues=new Map();
 let codeSelectionMode=false;
+let selectedCodeIds=new Set();
 let codeLongPressTimer=null,codeLongPressTriggered=false,codeOpenMenu=null;
 function closeCodeMenu(){if(codeOpenMenu){codeOpenMenu.remove();codeOpenMenu=null}}
 function codeStatus(c){return c.status||(c.used_at?'used':c.active?'active':'revoked')}
+function maskCode(code){const v=String(code||'');return v.length>8?v.slice(0,4)+'***'+v.slice(-4):v.slice(0,2)+'***'+v.slice(-2)}
 async function loadCodes(){
- const box=$('codesList');closeCodeMenu();codeSelectionMode=false;
+ const box=$('codesList');closeCodeMenu();codeSelectionMode=false;selectedCodeIds.clear();
  box.innerHTML='<div class="empty">Loading…</div>';
  try{
   const d=await adminAction('list_codes'),codes=d.codes||[];
   if(!codes.length){box.innerHTML='<div class="empty">No confirmation codes created yet.</div>';return}
   function render(){
-   const chosen=Array.from(box.querySelectorAll('.code-select:checked'));
-   const statuses=chosen.map(x=>x.dataset.status);
+   const chosen=codes.filter(c=>selectedCodeIds.has(c.id));
+   const statuses=chosen.map(c=>codeStatus(c));
    const sameActive=chosen.length>0&&statuses.every(x=>x==='active');
    const sameRevoked=chosen.length>0&&statuses.every(x=>x==='revoked');
    const toolbar=codeSelectionMode?'<div id="codeSelectionBar" style="position:sticky;top:6px;z-index:5;background:#fff;padding:12px;border:1px solid #e7ecdf;border-radius:12px;margin-bottom:12px;box-shadow:0 5px 18px #173a2912"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px"><b>'+chosen.length+' selected</b><button class="btn btn-light" id="cancelCodeSelect">CANCEL</button></div><div style="display:flex;gap:7px;flex-wrap:wrap">'+(sameActive?'<button class="btn btn-light" id="bulkRevoke">REVOKE</button>':'')+(sameRevoked?'<button class="btn btn-light" id="bulkEnable">ENABLE</button>':'')+(chosen.length?'<button class="btn" style="background:#a83226;color:#fff" id="bulkDelete">DELETE</button>':'')+'</div><div class="muted" style="margin-top:8px">'+(chosen.length&&!sameActive&&!sameRevoked?'Zaɓaɓɓun codes ɗin sun bambanta; Delete kawai yake samuwa.':'')+'</div></div>':'<div class="muted" style="margin-bottom:10px">Riƙe code na daƙiƙa 4–5 domin zaɓar codes da yawa.</div>';
@@ -92,9 +94,9 @@ async function loadCodes(){
     const color={active:'#e8f5e9;color:#176b35',used:'#e9eef8;color:#385b91',revoked:'#fff0ed;color:#a83226',expired:'#f1f1f1;color:#666'}[status]||'#eee';
     return '<div class="code-row code-item" data-code-id="'+esc(c.id)+'" data-status="'+status+'" style="position:relative;min-height:62px"><div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1"><input type="checkbox" class="code-select '+(codeSelectionMode?'':'hidden')+'" data-status="'+status+'" value="'+esc(c.id)+'" style="width:18px;height:18px;flex-shrink:0"><div class="code-hold-target" style="min-width:0;flex:1;cursor:pointer"><b style="display:inline-block;padding:5px 9px;border-radius:20px;background:'+color+'">'+label+'</b><div class="muted" style="margin-top:5px">Created '+new Date(c.created_at).toLocaleDateString('en-NG')+' · Expires '+(c.expires_at?new Date(c.expires_at).toLocaleDateString('en-NG'):'Never')+'</div></div></div><button type="button" class="btn btn-light code-menu-trigger" data-menu-id="'+esc(c.id)+'" aria-label="More options" style="font-size:20px;padding:5px 12px;min-width:42px">⋮</button></div>'
    }).join('');
-   const cancel=$('cancelCodeSelect');if(cancel)cancel.onclick=()=>{codeSelectionMode=false;render()};
-   box.querySelectorAll('.code-select').forEach(ch=>ch.onchange=()=>render());
-   const revoke=$('bulkRevoke');if(revoke)revoke.onclick=()=>bulkCodeAction('set_codes_inactive',chosen.map(x=>x.value),'Ka soke dukkan ACTIVE codes ɗin da ka zaɓa?');
+   const cancel=$('cancelCodeSelect');if(cancel)cancel.onclick=()=>{codeSelectionMode=false;selectedCodeIds.clear();render()};
+   box.querySelectorAll('.code-select').forEach(ch=>ch.onchange=()=>{if(ch.checked)selectedCodeIds.add(ch.value);else selectedCodeIds.delete(ch.value);render()});
+   const revoke=$('bulkRevoke');if(revoke)revoke.onclick=()=>bulkCodeAction('set_codes_inactive',chosen.map(x=>x.id),'Ka soke dukkan ACTIVE codes ɗin da ka zaɓa?');
    const enable=$('bulkEnable');if(enable)enable.onclick=()=>bulkCodeAction('set_codes_active',chosen.map(x=>x.value),'Ka sake kunna dukkan REVOKED codes ɗin da ka zaɓa?');
    const del=$('bulkDelete');if(del)del.onclick=()=>bulkCodeAction('delete_codes',chosen.map(x=>x.value),'Ka tabbatar da goge dukkan codes ɗin da ka zaɓa har abada?');
    box.querySelectorAll('.code-menu-trigger').forEach(btn=>btn.onclick=e=>{
@@ -112,11 +114,11 @@ async function loadCodes(){
    });
    box.querySelectorAll('.code-hold-target').forEach(target=>{
     const row=target.closest('.code-item');
-    const begin=()=>{codeLongPressTriggered=false;clearTimeout(codeLongPressTimer);codeLongPressTimer=setTimeout(()=>{codeLongPressTriggered=true;codeSelectionMode=true;render();const cb=box.querySelector('.code-select[value="'+CSS.escape(row.dataset.codeId)+'"]');if(cb){cb.checked=true;render() }},4500)};
+    const begin=()=>{codeLongPressTriggered=false;clearTimeout(codeLongPressTimer);codeLongPressTimer=setTimeout(()=>{codeLongPressTriggered=true;codeSelectionMode=true;selectedCodeIds.add(row.dataset.codeId);render()},4500)};
     const end=()=>clearTimeout(codeLongPressTimer);
     target.addEventListener('pointerdown',begin);['pointerup','pointerleave','pointercancel'].forEach(ev=>target.addEventListener(ev,end));
     target.addEventListener('contextmenu',e=>e.preventDefault());
-    target.onclick=()=>{if(codeLongPressTriggered){codeLongPressTriggered=false;return}if(codeSelectionMode){const cb=row.querySelector('.code-select');if(cb){cb.checked=!cb.checked;render()}}};
+    target.onclick=()=>{if(codeLongPressTriggered){codeLongPressTriggered=false;return}if(codeSelectionMode){const id=row.dataset.codeId;if(selectedCodeIds.has(id))selectedCodeIds.delete(id);else selectedCodeIds.add(id);render()}};
    });
   }
   render();
