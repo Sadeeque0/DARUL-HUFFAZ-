@@ -6,6 +6,22 @@
 .panel,.modalbox{position:relative;isolation:isolate}
 .panel:after,.modalbox:after{content:"";position:absolute;right:16px;bottom:14px;width:92px;height:92px;background:url('management-stamp.svg') center/contain no-repeat;opacity:.085;pointer-events:none;z-index:0}
 .panel>* ,.modalbox>*{position:relative;z-index:1}
+
+/* Final mobile/print layout corrections: keep the passport clear of student fields and preserve the template's two-column rows. */
+.print-grid{display:flex;flex-direction:column;gap:8px;padding-top:0;margin-top:10px}
+.print-photo-wrap{position:relative;top:auto;right:auto;left:auto;transform:none;width:132px;align-self:flex-end;margin:0 4px 2px}
+.print-photo-wrap img{display:block;width:112px;height:132px;margin:0 auto;object-fit:cover}
+.print-photo-wrap b{margin-top:3px}
+.print-photo-wrap small{display:block;font-size:10px;line-height:1.25;color:#07532e;margin-top:3px}
+.print-fields{width:100%;padding-right:0;min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.print-field{min-width:0;min-height:62px}
+.print-field small{font-size:12px;line-height:1.25}
+.print-field b{display:block;font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+.print-parent{grid-template-columns:repeat(2,minmax(0,1fr))}
+.print-sign img{z-index:0;opacity:.18}
+.print-sign strong,.print-sign b,.print-sign small{position:relative;z-index:1}
+@media(max-width:480px){.print-sheet{padding:12px 8px}.print-head{padding:2px 4px 10px;min-height:0}.print-head h2{font-size:19px}.print-head .arabic{font-size:18px}.print-head .sub{font-size:8px;letter-spacing:.7px}.print-photo-wrap{width:112px;margin:0 2px 3px}.print-photo-wrap img{width:92px;height:108px}.print-photo-wrap small{font-size:9px}.print-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.print-field{padding:6px;min-height:57px}.print-field small{font-size:10px}.print-field b{font-size:11px}.print-parent{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.print-rules{font-size:9px;padding:8px}.print-rules ol{grid-template-columns:1fr;gap:3px}.print-signs{gap:5px}.print-sign{min-height:68px;padding:6px}.print-sign strong,.print-sign b{font-size:10px}.print-footer{margin:10px -8px -12px;font-size:10px}}
+@media print{.print-grid{gap:4px}.print-photo-wrap{width:125px}.print-photo-wrap img{width:100px;height:118px}.print-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.print-field{min-height:54px}}
 </style></head><body><header class="top"><div class="topin"><div class="brand">DARUL HUFFAZ <small>ADMINISTRATION PORTAL</small></div><div class="topright"><a href="dashboard.html">PUBLIC DASHBOARD</a><button id="logout">LOG OUT</button></div></div></header>
 <div class="layout"><aside class="side"><button class="active" data-tab="overview">▦ Overview</button><button data-tab="students">♙ All Students</button><button data-tab="codes">▣ Confirmation Codes</button><button data-tab="print">▤ Print Student Form</button><button data-tab="settings">⚙ Settings</button></aside>
 <main class="content">
