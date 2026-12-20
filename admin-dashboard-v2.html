@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#073b27">
+<title>Admin Dashboard | Darul Huffaz Online Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#073b27;--deep:#042719;--green2:#0d6040;--gold:#e7bd4e;--ink:#193b2b;--muted:#748277;--line:#e7ede6;--bg:#f4f7f3;--white:#fff;--shadow:0 12px 35px #163d2810}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',Arial,sans-serif}
+button,input{font:inherit}.shell{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+.sidebar{background:linear-gradient(180deg,var(--deep),#075033);color:#fff;padding:26px 18px;display:flex;flex-direction:column;gap:28px}
+.brand{padding:4px 10px}.brand strong{font-size:16px;letter-spacing:1.4px}.brand small{display:block;color:#e8ca72;font-size:9px;letter-spacing:2px;margin-top:6px}.brand .arabic{font:30px Amiri,serif;color:#f2d77e;margin-top:15px}
+.nav-label{font-size:9px;color:#a8c5b2;letter-spacing:1.7px;font-weight:800;padding:0 11px;margin-bottom:8px}
+.nav a,.nav button{width:100%;display:flex;align-items:center;gap:12px;color:#d8e6dc;text-decoration:none;border:0;background:transparent;padding:12px 11px;border-radius:10px;text-align:left;font-size:12px;font-weight:700;cursor:pointer}
+.nav a.active,.nav a:hover,.nav button:hover{background:#ffffff17;color:#ffe08b}.nav .ico{width:20px;text-align:center;font-size:16px}.side-foot{margin-top:auto;padding:12px;color:#9db8a6;font-size:10px;line-height:1.7}
+.main{min-width:0}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 clamp(18px,4vw,42px);gap:15px}
+.crumb{font-size:11px;color:var(--muted)}.crumb b{color:var(--ink)}.top-actions{display:flex;align-items:center;gap:10px}.user-pill{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:700}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e8f1e9;color:var(--green);font-weight:900}
+.btn{border:0;border-radius:9px;padding:10px 14px;font-size:11px;font-weight:800;cursor:pointer}.btn-gold{background:linear-gradient(135deg,#f5df9a,#ddb23d);color:#183c28}.btn-light{background:#eef3ed;color:var(--green)}.btn:disabled{opacity:.55;cursor:wait}
+.content{max-width:1440px;margin:auto;padding:32px clamp(18px,4vw,42px) 48px}
+.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:25px}.eyebrow{color:#a27a1d;font-size:9px;letter-spacing:2px;font-weight:800;text-transform:uppercase}.welcome h1{font-size:clamp(23px,3vw,31px);letter-spacing:-.8px;margin:7px 0 6px}.welcome p{font-size:12px;color:var(--muted);margin:0}.date-chip{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:10px;color:var(--muted);white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--shadow);min-width:0}.stat-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.stat-label{font-size:10px;color:var(--muted);font-weight:700}.stat-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#edf4ee;color:var(--green);font-size:16px}.stat strong{display:block;font-size:29px;color:var(--green);margin-top:13px;letter-spacing:-1px}.stat-note{font-size:9px;color:#8b988e;margin-top:5px}
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.85fr);gap:16px}.panel{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);padding:20px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.panel-head h2{font-size:14px;margin:0}.panel-head p{font-size:10px;color:var(--muted);margin:5px 0 0}.search{display:flex;gap:8px;margin-bottom:14px}.search input{min-width:0;flex:1;border:1px solid var(--line);border-radius:9px;padding:11px 12px;font-size:11px;outline-color:var(--gold)}
+.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:540px}th{text-align:left;color:#8a968c;font-size:9px;letter-spacing:.7px;text-transform:uppercase;padding:10px 9px;border-bottom:1px solid var(--line)}td{font-size:10px;padding:13px 9px;border-bottom:1px solid #eff2ee}tbody tr:last-child td{border-bottom:0}.student-name{font-weight:800;color:var(--ink)}.student-id{font-size:9px;color:var(--muted);margin-top:4px}.status{display:inline-block;border-radius:30px;padding:5px 8px;background:#fff5dc;color:#916c16;font-size:9px;font-weight:800}.status.active{background:#e6f4e9;color:#237144}.status.suspended{background:#fbe9e6;color:#a34336}.status.completed{background:#e9eefb;color:#425e9a}
+.empty{padding:28px 10px;text-align:center;color:var(--muted);font-size:11px}.side-panel{display:flex;flex-direction:column;gap:13px}.quick{display:flex;gap:11px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:11px}.quick-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:#eff5ed;font-size:16px}.quick b{display:block;font-size:10px}.quick small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.info-note{background:#fff8e7;border:1px solid #f0e2b8;color:#78612c;padding:13px;border-radius:11px;font-size:10px;line-height:1.6}
+.notice{padding:11px 13px;border-radius:9px;font-size:10px;margin-bottom:14px;display:none}.notice.error{display:block;background:#fff0ee;color:#a13d31}.notice.ok{display:block;background:#eaf5eb;color:#286b3d}
+footer{text-align:center;padding:24px;color:#9aa59b;font-size:9px}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}}
+@media(max-width:700px){.shell{grid-template-columns:1fr}.sidebar{padding:13px 15px;gap:12px}.brand{display:flex;align-items:center;justify-content:space-between;padding:2px 5px}.brand .arabic{display:none}.nav{display:flex;overflow:auto;gap:5px}.nav-label,.side-foot{display:none}.nav a,.nav button{width:auto;white-space:nowrap;padding:10px;font-size:10px}.nav .ico{width:auto}.topbar{height:62px;padding:0 16px}.content{padding:24px 14px 35px}.welcome{align-items:flex-start;flex-direction:column}.date-chip{display:none}.panel{padding:15px}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:25px}.stat-label{font-size:9px}.stat-icon{width:30px;height:30px}}
+@media(max-width:390px){.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:23px}.user-pill span{display:none}.top-actions{gap:6px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div><strong>DARUL HUFFAZ</strong><small>ONLINE ACADEMY · KANO</small></div><div class="arabic">دار الحفاظ</div></div>
+  <div><div class="nav-label">MAIN MENU</div><nav class="nav">
+    <a class="active" href="admin-dashboard-v2.html"><span class="ico">▦</span> Overview</a>
+    <a href="#students" id="studentsNav"><span class="ico">♙</span> Students</a>
+    <a href="registration.html"><span class="ico">＋</span> Registration Form</a>
+    <a href="dashboard.html"><span class="ico">⌂</span> Public Portal</a>
+  </nav></div>
+  <div class="side-foot">Secure administration area<br>Knowledge · Faith · Excellence</div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="crumb">Darul Huffaz / <b>Overview</b></div><div class="top-actions"><div class="user-pill"><div class="avatar">DH</div><span>Administrator</span></div><button class="btn btn-light" id="logoutBtn">Sign out</button></div></header>
+<div class="content">
+  <div class="welcome"><div><div class="eyebrow">School management centre</div><h1>Assalamu Alaikum 👋</h1><p>Here is an overview of your academy's registrations and student records.</p></div><div class="date-chip" id="todayDate">Loading date…</div></div>
+  <div id="notice" class="notice"></div>
+  <section class="stats">
+    <article class="stat"><div class="stat-top"><span class="stat-label">TOTAL REGISTERED</span><span class="stat-icon">♙</span></div><strong id="totalCount">—</strong><div class="stat-note">All student records</div></article>
+    <article class="stat"><div class="stat-top"><span class="stat-label">REGISTERED TODAY</span><span class="stat-icon">◷</span></div><strong id="todayCount">—</strong><div class="stat-note">New registrations today</div></article>
+    <article class="stat"><div class="stat-top"><span class="stat-label">ACTIVE IN RECENT LIST</span><span class="stat-icon">✓</span></div><strong id="activeCount">—</strong><div class="stat-note">Among the latest 100 records</div></article>
+    <article class="stat"><div class="stat-top"><span class="stat-label">AWAITING REVIEW</span><span class="stat-icon">⌛</span></div><strong id="pendingCount">—</strong><div class="stat-note">Registered status in latest 100</div></article>
+  </section>
+  <div class="grid">
+    <section class="panel" id="students">
+      <div class="panel-head"><div><h2>Recent student registrations</h2><p>Latest records from your secure student database</p></div><button class="btn btn-light" id="refreshBtn">↻ Refresh</button></div>
+      <div class="search"><input id="searchInput" type="search" placeholder="Search by student name, ID or phone…"><button class="btn btn-gold" id="searchBtn">Search</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Student</th><th>Course</th><th>Phone</th><th>Status</th><th>Date</th></tr></thead><tbody id="studentRows"><tr><td colspan="5" class="empty">Loading student records…</td></tr></tbody></table></div>
+    </section>
+    <aside class="side-panel">
+      <section class="panel"><div class="panel-head"><div><h2>Quick access</h2><p>Common school management tasks</p></div></div>
+        <a class="quick" href="registration.html" style="color:inherit;text-decoration:none"><span class="quick-icon">＋</span><span><b>Registration page</b><small>Open the student application form</small></span></a>
+        <a class="quick" href="dashboard.html" style="color:inherit;text-decoration:none"><span class="quick-icon">⌂</span><span><b>Public portal</b><small>View the academy website</small></span></a>
+        <a class="quick" href="admin-dashboard.html" style="color:inherit;text-decoration:none"><span class="quick-icon">◫</span><span><b>Previous dashboard</b><small>Return to the existing admin tools</small></span></a>
+      </section>
+      <div class="info-note"><b>Data note</b><br>The two headline totals come directly from the secure admin API. The active and awaiting-review figures are calculated from the latest 100 student records shown by the search endpoint.</div>
+    </aside>
+  </div>
+</div>
+<footer>© 2026 Darul Huffaz Online Academy · Kano</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://hwtrdyhtmpslxxcnjmlf.supabase.co';
+const SUPABASE_KEY='sb_publishable_sPNiZUnfhGkcCmQ_osnwKw_h5TWZhaF';
+const client=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.sessionStorage}});
+const $=id=>document.getElementById(id);
+const notice=(message,type='error')=>{const el=$('notice');el.textContent=message;el.className='notice '+type};
+const hideNotice=()=>{$('notice').className='notice'};
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dateText=value=>{if(!value)return'—';const d=new Date(value);return Number.isNaN(d.getTime())?'—':d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})};
+$('todayDate').textContent=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Lagos'}).format(new Date());
+async function requireAdmin(){const {data,error}=await client.auth.getSession();if(error||!data.session){location.replace('admin-login.html');return false}const {data:check,error:checkError}=await client.functions.invoke('admin-api',{body:{action:'dashboard_stats'}});if(checkError||!check?.success){await client.auth.signOut();location.replace('admin-login.html');return false}return true}
+function renderStudents(students){const body=$('studentRows');if(!students?.length){body.innerHTML='<tr><td colspan="5" class="empty">No student records found.</td></tr>';return}
+body.innerHTML=students.map(s=>{const status=String(s.status||'registered').toLowerCase();return '<tr><td><div class="student-name">'+esc(s.student_name)+'</div><div class="student-id">'+esc(s.student_id)+'</div></td><td>'+esc(s.course)+'</td><td>'+esc(s.phone)+'</td><td><span class="status '+esc(status)+'">'+esc(status)+'</span></td><td>'+esc(dateText(s.created_at))+'</td></tr>'}).join('')}
+async function loadDashboard(){hideNotice();$('refreshBtn').disabled=true;$('refreshBtn').textContent='Loading…';try{
+ const [statsResult,listResult]=await Promise.all([
+  client.functions.invoke('admin-api',{body:{action:'dashboard_stats'}}),
+  client.functions.invoke('admin-api',{body:{action:'search_students',query:'',offset:0}})
+ ]);
+ if(statsResult.error||!statsResult.data?.success)throw new Error(statsResult.data?.error||statsResult.error?.message||'Could not load dashboard statistics.');
+ if(listResult.error||!listResult.data?.success)throw new Error(listResult.data?.error||listResult.error?.message||'Could not load student records.');
+ const stats=statsResult.data,students=listResult.data.students||[];
+ $('totalCount').textContent=Number(stats.total_registered||0).toLocaleString();
+ $('todayCount').textContent=Number(stats.today_registered||0).toLocaleString();
+ $('activeCount').textContent=students.filter(s=>s.status==='active').length.toLocaleString();
+ $('pendingCount').textContent=students.filter(s=>s.status==='registered').length.toLocaleString();
+ renderStudents(students);
+ }catch(error){notice(error.message||'Dashboard could not be loaded.');$('studentRows').innerHTML='<tr><td colspan="5" class="empty">Unable to load student records.</td></tr>'}
+ finally{$('refreshBtn').disabled=false;$('refreshBtn').textContent='↻ Refresh'}}
+async function searchStudents(){hideNotice();const term=$('searchInput').value.trim();$('searchBtn').disabled=true;$('searchBtn').textContent='…';try{const {data,error}=await client.functions.invoke('admin-api',{body:{action:'search_students',query:term,offset:0}});if(error||!data?.success)throw new Error(data?.error||error?.message||'Search failed.');renderStudents(data.students||[])}catch(error){notice(error.message||'Search failed.')}finally{$('searchBtn').disabled=false;$('searchBtn').textContent='Search'}}
+$('refreshBtn').addEventListener('click',loadDashboard);
+$('searchBtn').addEventListener('click',searchStudents);
+$('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')searchStudents()});
+$('studentsNav').addEventListener('click',()=>{$('students').scrollIntoView({behavior:'smooth'})});
+$('logoutBtn').addEventListener('click',async()=>{const btn=$('logoutBtn');btn.disabled=true;await client.auth.signOut();location.replace('admin-login.html')});
+(async()=>{if(await requireAdmin())await loadDashboard()})();
+</script>
+</body>
+</html>
