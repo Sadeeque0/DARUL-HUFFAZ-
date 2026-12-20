@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+<defs><path id="top" d="M65 250a185 185 0 1 1 370 0"/><path id="bottom" d="M435 250a185 185 0 1 1-370 0"/></defs>
+<g fill="none" stroke="#174b9b" stroke-width="10"><circle cx="250" cy="250" r="224"/><circle cx="250" cy="250" r="207"/><circle cx="250" cy="250" r="145"/></g>
+<g fill="#174b9b" font-family="Georgia,serif" font-weight="bold" text-anchor="middle"><text font-size="30" letter-spacing="2"><textPath href="#top" startOffset="50%">DARUL HUFFAZ ONLINE ACADEMY</textPath></text><text font-size="27" letter-spacing="4"><textPath href="#bottom" startOffset="50%">MANAGEMENT • KANO</textPath></text></g>
+<g fill="#174b9b"><path d="M125 280h250v105H125z" opacity=".12"/><path d="M145 275q105-125 210 0v18H145z"/><path d="M170 290h160v95H170z"/><path d="M198 385v-72q0-42 52-64 52 22 52 64v72z" fill="#fff"/><path d="M220 385v-61q0-27 30-43 30 16 30 43v61z"/><path d="M235 205q-15-28 14-55-5 28 16 35-13 22-30 20z"/><path d="M250 135l7 16 17 1-13 11 4 17-15-9-15 9 4-17-13-11 17-1z"/><path d="M110 386q140 85 280 0l-15 34q-125 70-250 0z"/></g>
+<g fill="none" stroke="#174b9b" stroke-width="7" stroke-linecap="round"><path d="M95 390q80 80 155 80t155-80"/><path d="M150 355l100 48 100-48M165 337l85 41 85-41M180 319l70 35 70-35"/></g>
+</svg>
