@@ -12,7 +12,7 @@
 </main></div>
 <div id="profileModal" class="modal"><div class="modalbox"><div class="modalhead"><h2 style="margin:0;font-size:17px">Student Profile</h2><button id="closeProfile">CLOSE ✕</button></div><div id="profileBody"></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-const SB_URL='https://hwtrdyhtmpslxxcnjmlf.supabase.co',SB_KEY='sb_publishable_sPNiZUnfhGkcCmQ_osnwKw_h5TWZhaF';const sb=supabase.createClient(SB_URL,SB_KEY);let studentsCache=[],currentQuery='',activeStudent=null,studentsOffset=0,studentsHasMore=false;
+const SB_URL='https://hwtrdyhtmpslxxcnjmlf.supabase.co',SB_KEY='sb_publishable_sPNiZUnfhGkcCmQ_osnwKw_h5TWZhaF';const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.sessionStorage}});let studentsCache=[],currentQuery='',activeStudent=null,studentsOffset=0,studentsHasMore=false;
 const $=id=>document.getElementById(id);
 async function adminAction(action,extra={}){const {data,error}=await sb.functions.invoke('admin-api',{body:{action,...extra}});if(error)throw new Error(data?.error||error.message||'Request failed');if(data?.error)throw new Error(data.error);return data}
 function showTab(tab){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));$(tab).classList.add('active');document.querySelectorAll('.side button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='students')loadStudents();if(tab==='codes')loadCodes()}
@@ -114,7 +114,7 @@ async function loadCodes(){
    });
    box.querySelectorAll('.code-hold-target').forEach(target=>{
     const row=target.closest('.code-item');
-    const begin=()=>{codeLongPressTriggered=false;clearTimeout(codeLongPressTimer);codeLongPressTimer=setTimeout(()=>{codeLongPressTriggered=true;codeSelectionMode=true;selectedCodeIds.add(row.dataset.codeId);render()},3000)};
+    const begin=()=>{codeLongPressTriggered=false;clearTimeout(codeLongPressTimer);codeLongPressTimer=setTimeout(()=>{codeLongPressTriggered=true;codeSelectionMode=true;selectedCodeIds.add(row.dataset.codeId);render()},2000)};
     const end=()=>clearTimeout(codeLongPressTimer);
     target.addEventListener('pointerdown',begin);['pointerup','pointerleave','pointercancel'].forEach(ev=>target.addEventListener(ev,end));
     target.addEventListener('contextmenu',e=>e.preventDefault());
