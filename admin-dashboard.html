@@ -114,7 +114,7 @@ async function loadCodes(){
    });
    box.querySelectorAll('.code-hold-target').forEach(target=>{
     const row=target.closest('.code-item');
-    const begin=()=>{codeLongPressTriggered=false;clearTimeout(codeLongPressTimer);codeLongPressTimer=setTimeout(()=>{codeLongPressTriggered=true;codeSelectionMode=true;selectedCodeIds.add(row.dataset.codeId);render()},4500)};
+    const begin=()=>{codeLongPressTriggered=false;clearTimeout(codeLongPressTimer);codeLongPressTimer=setTimeout(()=>{codeLongPressTriggered=true;codeSelectionMode=true;selectedCodeIds.add(row.dataset.codeId);render()},3000)};
     const end=()=>clearTimeout(codeLongPressTimer);
     target.addEventListener('pointerdown',begin);['pointerup','pointerleave','pointercancel'].forEach(ev=>target.addEventListener(ev,end));
     target.addEventListener('contextmenu',e=>e.preventDefault());
