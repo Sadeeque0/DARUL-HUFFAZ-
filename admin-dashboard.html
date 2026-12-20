@@ -88,7 +88,7 @@ async function loadCodes(){
    const statuses=chosen.map(c=>codeStatus(c));
    const sameActive=chosen.length>0&&statuses.every(x=>x==='active');
    const sameRevoked=chosen.length>0&&statuses.every(x=>x==='revoked');
-   const toolbar=codeSelectionMode?'<div id="codeSelectionBar" style="position:sticky;top:6px;z-index:5;background:#fff;padding:12px;border:1px solid #e7ecdf;border-radius:12px;margin-bottom:12px;box-shadow:0 5px 18px #173a2912"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px"><b>'+chosen.length+' selected</b><button class="btn btn-light" id="cancelCodeSelect">CANCEL</button></div><div style="display:flex;gap:7px;flex-wrap:wrap">'+(sameActive?'<button class="btn btn-light" id="bulkRevoke">REVOKE</button>':'')+(sameRevoked?'<button class="btn btn-light" id="bulkEnable">ENABLE</button>':'')+(chosen.length?'<button class="btn" style="background:#a83226;color:#fff" id="bulkDelete">DELETE</button>':'')+'</div><div class="muted" style="margin-top:8px">'+(chosen.length&&!sameActive&&!sameRevoked?'Zaɓaɓɓun codes ɗin sun bambanta; Delete kawai yake samuwa.':'')+'</div></div>':'<div class="muted" style="margin-bottom:10px">Riƙe code na daƙiƙa 3 domin zaɓar codes da yawa.</div>';
+   const toolbar=codeSelectionMode?'<div id="codeSelectionBar" style="position:sticky;top:6px;z-index:5;background:#fff;padding:12px;border:1px solid #e7ecdf;border-radius:12px;margin-bottom:12px;box-shadow:0 5px 18px #173a2912"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px"><b>'+chosen.length+' selected</b><button class="btn btn-light" id="cancelCodeSelect">CANCEL</button></div><div style="display:flex;gap:7px;flex-wrap:wrap">'+(sameActive?'<button class="btn btn-light" id="bulkRevoke">REVOKE</button>':'')+(sameRevoked?'<button class="btn btn-light" id="bulkEnable">ENABLE</button>':'')+(chosen.length?'<button class="btn" style="background:#a83226;color:#fff" id="bulkDelete">DELETE</button>':'')+'</div><div class="muted" style="margin-top:8px">'+(chosen.length&&!sameActive&&!sameRevoked?'Zaɓaɓɓun codes ɗin sun bambanta; Delete kawai yake samuwa.':'')+'</div></div>':'<div class="muted" style="margin-bottom:10px">Riƙe code na daƙiƙa 2 domin zaɓar codes da yawa.</div>';
    box.innerHTML=toolbar+codes.map(c=>{
     const status=codeStatus(c),label={active:'ACTIVE',used:'USED',revoked:'REVOKED',expired:'EXPIRED'}[status]||status.toUpperCase();
     const color={active:'#e8f5e9;color:#176b35',used:'#e9eef8;color:#385b91',revoked:'#fff0ed;color:#a83226',expired:'#f1f1f1;color:#666'}[status]||'#eee';
@@ -114,9 +114,19 @@ async function loadCodes(){
    });
    box.querySelectorAll('.code-hold-target').forEach(target=>{
     const row=target.closest('.code-item');
+    let startX=0,startY=0;
     const begin=()=>{codeLongPressTriggered=false;clearTimeout(codeLongPressTimer);codeLongPressTimer=setTimeout(()=>{codeLongPressTriggered=true;codeSelectionMode=true;selectedCodeIds.add(row.dataset.codeId);render()},2000)};
     const end=()=>clearTimeout(codeLongPressTimer);
-    target.addEventListener('pointerdown',begin);['pointerup','pointerleave','pointercancel'].forEach(ev=>target.addEventListener(ev,end));
+    const touchStart=e=>{const t=e.touches[0];startX=t.clientX;startY=t.clientY;begin()};
+    const touchMove=e=>{const t=e.touches[0];if(Math.abs(t.clientX-startX)>12||Math.abs(t.clientY-startY)>12)end()};
+    if('ontouchstart' in window||navigator.maxTouchPoints>0){
+     target.addEventListener('touchstart',touchStart,{passive:true});
+     target.addEventListener('touchmove',touchMove,{passive:true});
+     ['touchend','touchcancel'].forEach(ev=>target.addEventListener(ev,end,{passive:true}));
+    }else{
+     target.addEventListener('pointerdown',begin);
+     ['pointerup','pointerleave','pointercancel'].forEach(ev=>target.addEventListener(ev,end));
+    }
     target.addEventListener('contextmenu',e=>e.preventDefault());
     target.onclick=()=>{if(codeLongPressTriggered){codeLongPressTriggered=false;return}if(codeSelectionMode){const id=row.dataset.codeId;if(selectedCodeIds.has(id))selectedCodeIds.delete(id);else selectedCodeIds.add(id);render()}};
    });
