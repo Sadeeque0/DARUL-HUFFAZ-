@@ -70,16 +70,63 @@ function showStudentEditor(){
 }
 $('closeProfile').onclick=()=>$('profileModal').classList.remove('show');$('profileModal').addEventListener('click',e=>{if(e.target===$('profileModal'))$('profileModal').classList.remove('show')});
 $('searchBtn').onclick=()=>loadStudents($('studentSearch').value.trim());$('loadMore').onclick=()=>loadStudents(currentQuery,true);$('studentSearch').addEventListener('keydown',e=>{if(e.key==='Enter')loadStudents(e.target.value.trim())});
-async function loadCodes(){const box=$('codesList');box.innerHTML='<div class="empty">Loading…</div>';try{const d=await adminAction('list_codes');const codes=d.codes||[];box.innerHTML=codes.length?'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><label style="font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px"><input type="checkbox" id="selectAllCodes"> SELECT ALL</label><button class="btn btn-light" id="revokeSelected">REVOKE SELECTED</button><button class="btn btn-light" id="enableSelected">ENABLE SELECTED</button><button class="btn" style="background:#a83226;color:white" id="deleteSelected">DELETE SELECTED</button><button class="btn btn-light" id="revokeAll">REVOKE ALL</button><button class="btn btn-light" id="enableAll">ENABLE ALL</button><button class="btn" style="background:#a83226;color:white" id="deleteAll">DELETE ALL</button></div>'+codes.map(c=>{const status=c.status|| (c.used_at?'used':c.active?'active':'revoked');const label={active:'ACTIVE',used:'USED',revoked:'REVOKED',expired:'EXPIRED'}[status]||status.toUpperCase();const color={active:'#e8f5e9;color:#176b35',used:'#e9eef8;color:#385b91',revoked:'#fff0ed;color:#a83226',expired:'#f1f1f1;color:#666'}[status]||'#eee';return '<div class="code-row"><label style="display:flex;align-items:center;gap:8px;min-width:0"><input type="checkbox" class="code-select" value="'+esc(c.id)+'"><div><b style="display:inline-block;padding:5px 8px;border-radius:20px;background:'+color+'">'+label+'</b><div class="muted">Created '+new Date(c.created_at).toLocaleDateString('en-NG')+' · Expires '+(c.expires_at?new Date(c.expires_at).toLocaleDateString('en-NG'):'Never')+'</div></div></label><div style="display:flex;gap:5px;flex-wrap:wrap">'+(status==='revoked'?'<button class="btn btn-light" data-enable="'+esc(c.id)+'">ENABLE</button>':status==='active'?'<button class="btn btn-light" data-revoke="'+esc(c.id)+'">REVOKE</button>':'')+'<button class="btn" style="background:#a83226;color:white" data-delete="'+esc(c.id)+'">DELETE</button>'+'</div></div>'}).join(''):'<div class="empty">No confirmation codes created yet.</div>';
-const selected=()=>Array.from(box.querySelectorAll('.code-select:checked')).map(x=>x.value);
-async function bulk(action,ids,all=false){if(!all&&!ids.length){alert('Da farka ka zaɓi code ɗaya ko fiye.');return}try{const result=await adminAction(action,{ids:all?null:ids,all});alert(result.message||'An kammala aikin cikin nasara.');await loadCodes()}catch(e){alert(e.message)}}
-const selectAll=$('selectAllCodes');if(selectAll)selectAll.onchange=()=>box.querySelectorAll('.code-select:not(:disabled)').forEach(x=>x.checked=selectAll.checked);
-const bindBulk=(id,action,all=false)=>{const b=$(id);if(b)b.onclick=()=>{const ids=selected();if(!confirm(all?'Ka tabbatar da wannan aiki a kan dukkan codes?':'Ka tabbatar da wannan aiki a kan codes da ka zaɓa?'))return;bulk(action,ids,all)}};
-bindBulk('revokeSelected','set_codes_inactive');bindBulk('enableSelected','set_codes_active');bindBulk('deleteSelected','delete_codes');bindBulk('revokeAll','set_codes_inactive',true);bindBulk('enableAll','set_codes_active',true);bindBulk('deleteAll','delete_codes',true);
-box.querySelectorAll('[data-revoke]').forEach(b=>b.onclick=async()=>{if(!confirm('Revoke this code?'))return;await bulk('set_codes_inactive',[b.dataset.revoke])});
-box.querySelectorAll('[data-enable]').forEach(b=>b.onclick=async()=>{if(!confirm('Enable this code again?'))return;await bulk('set_codes_active',[b.dataset.enable])});
-box.querySelectorAll('[data-delete]').forEach(b=>b.onclick=async()=>{if(!confirm('Permanently delete this code?'))return;await bulk('delete_codes',[b.dataset.delete])});
-}catch(e){box.innerHTML='<div class="empty">'+esc(e.message)+'</div>'}}
+let codeSelectionMode=false;
+let codeLongPressTimer=null,codeLongPressTriggered=false,codeOpenMenu=null;
+function closeCodeMenu(){if(codeOpenMenu){codeOpenMenu.remove();codeOpenMenu=null}}
+function codeStatus(c){return c.status||(c.used_at?'used':c.active?'active':'revoked')}
+async function loadCodes(){
+ const box=$('codesList');closeCodeMenu();codeSelectionMode=false;
+ box.innerHTML='<div class="empty">Loading…</div>';
+ try{
+  const d=await adminAction('list_codes'),codes=d.codes||[];
+  if(!codes.length){box.innerHTML='<div class="empty">No confirmation codes created yet.</div>';return}
+  function render(){
+   const chosen=Array.from(box.querySelectorAll('.code-select:checked'));
+   const statuses=chosen.map(x=>x.dataset.status);
+   const sameActive=chosen.length>0&&statuses.every(x=>x==='active');
+   const sameRevoked=chosen.length>0&&statuses.every(x=>x==='revoked');
+   const toolbar=codeSelectionMode?'<div id="codeSelectionBar" style="position:sticky;top:6px;z-index:5;background:#fff;padding:12px;border:1px solid #e7ecdf;border-radius:12px;margin-bottom:12px;box-shadow:0 5px 18px #173a2912"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px"><b>'+chosen.length+' selected</b><button class="btn btn-light" id="cancelCodeSelect">CANCEL</button></div><div style="display:flex;gap:7px;flex-wrap:wrap">'+(sameActive?'<button class="btn btn-light" id="bulkRevoke">REVOKE</button>':'')+(sameRevoked?'<button class="btn btn-light" id="bulkEnable">ENABLE</button>':'')+(chosen.length?'<button class="btn" style="background:#a83226;color:#fff" id="bulkDelete">DELETE</button>':'')+'</div><div class="muted" style="margin-top:8px">'+(chosen.length&&!sameActive&&!sameRevoked?'Zaɓaɓɓun codes ɗin sun bambanta; Delete kawai yake samuwa.':'')+'</div></div>':'<div class="muted" style="margin-bottom:10px">Riƙe code na daƙiƙa 4–5 domin zaɓar codes da yawa.</div>';
+   box.innerHTML=toolbar+codes.map(c=>{
+    const status=codeStatus(c),label={active:'ACTIVE',used:'USED',revoked:'REVOKED',expired:'EXPIRED'}[status]||status.toUpperCase();
+    const color={active:'#e8f5e9;color:#176b35',used:'#e9eef8;color:#385b91',revoked:'#fff0ed;color:#a83226',expired:'#f1f1f1;color:#666'}[status]||'#eee';
+    return '<div class="code-row code-item" data-code-id="'+esc(c.id)+'" data-status="'+status+'" style="position:relative;min-height:62px"><div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1"><input type="checkbox" class="code-select '+(codeSelectionMode?'':'hidden')+'" data-status="'+status+'" value="'+esc(c.id)+'" style="width:18px;height:18px;flex-shrink:0"><div class="code-hold-target" style="min-width:0;flex:1;cursor:pointer"><b style="display:inline-block;padding:5px 9px;border-radius:20px;background:'+color+'">'+label+'</b><div class="muted" style="margin-top:5px">Created '+new Date(c.created_at).toLocaleDateString('en-NG')+' · Expires '+(c.expires_at?new Date(c.expires_at).toLocaleDateString('en-NG'):'Never')+'</div></div></div><button type="button" class="btn btn-light code-menu-trigger" data-menu-id="'+esc(c.id)+'" aria-label="More options" style="font-size:20px;padding:5px 12px;min-width:42px">⋮</button></div>'
+   }).join('');
+   const cancel=$('cancelCodeSelect');if(cancel)cancel.onclick=()=>{codeSelectionMode=false;render()};
+   box.querySelectorAll('.code-select').forEach(ch=>ch.onchange=()=>render());
+   const revoke=$('bulkRevoke');if(revoke)revoke.onclick=()=>bulkCodeAction('set_codes_inactive',chosen.map(x=>x.value),'Ka soke dukkan ACTIVE codes ɗin da ka zaɓa?');
+   const enable=$('bulkEnable');if(enable)enable.onclick=()=>bulkCodeAction('set_codes_active',chosen.map(x=>x.value),'Ka sake kunna dukkan REVOKED codes ɗin da ka zaɓa?');
+   const del=$('bulkDelete');if(del)del.onclick=()=>bulkCodeAction('delete_codes',chosen.map(x=>x.value),'Ka tabbatar da goge dukkan codes ɗin da ka zaɓa har abada?');
+   box.querySelectorAll('.code-menu-trigger').forEach(btn=>btn.onclick=e=>{
+    e.stopPropagation();const id=btn.dataset.menuId;
+    if(codeOpenMenu&&codeOpenMenu.dataset.for===id){closeCodeMenu();return}
+    closeCodeMenu();
+    const c=codes.find(x=>x.id===id),status=codeStatus(c),menu=document.createElement('div');
+    menu.dataset.for=id;menu.style.cssText='position:absolute;right:8px;top:48px;z-index:15;background:#fff;border:1px solid #e7ecdf;border-radius:12px;padding:7px;min-width:155px;box-shadow:0 10px 30px #173a2926;display:grid;gap:5px';
+    const add=(label,action,danger=false)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.className='btn '+(danger?'':'btn-light');if(danger)b.style.cssText='background:#a83226;color:white';b.onclick=async ev=>{ev.stopPropagation();closeCodeMenu();await action()};menu.appendChild(b)};
+    if(status==='active')add('REVOKE',()=>bulkCodeAction('set_codes_inactive',[id],'Ka soke wannan code?'));
+    if(status==='revoked')add('ENABLE',()=>bulkCodeAction('set_codes_active',[id],'Ka sake kunna wannan code?'));
+    add('COPY',async()=>alert('Ba za a iya dawo da tsohon code ba saboda ana adana shi a ɓoye domin tsaro. Kwafa shi lokacin da ka ƙirƙiro sabon code.'));
+    add('DELETE',()=>bulkCodeAction('delete_codes',[id],'Ka tabbatar da goge wannan code har abada?'),true);
+    btn.parentElement.appendChild(menu);codeOpenMenu=menu;
+   });
+   box.querySelectorAll('.code-hold-target').forEach(target=>{
+    const row=target.closest('.code-item');
+    const begin=()=>{codeLongPressTriggered=false;clearTimeout(codeLongPressTimer);codeLongPressTimer=setTimeout(()=>{codeLongPressTriggered=true;codeSelectionMode=true;render();const cb=box.querySelector('.code-select[value="'+CSS.escape(row.dataset.codeId)+'"]');if(cb){cb.checked=true;render() }},4500)};
+    const end=()=>clearTimeout(codeLongPressTimer);
+    target.addEventListener('pointerdown',begin);['pointerup','pointerleave','pointercancel'].forEach(ev=>target.addEventListener(ev,end));
+    target.addEventListener('contextmenu',e=>e.preventDefault());
+    target.onclick=()=>{if(codeLongPressTriggered){codeLongPressTriggered=false;return}if(codeSelectionMode){const cb=row.querySelector('.code-select');if(cb){cb.checked=!cb.checked;render()}}};
+   });
+  }
+  render();
+  if(!window.codeOutsideHandler){window.codeOutsideHandler=e=>{if(codeOpenMenu&&!codeOpenMenu.contains(e.target)&&!e.target.closest('.code-menu-trigger'))closeCodeMenu()};document.addEventListener('click',window.codeOutsideHandler);window.codeOutsideHandler=true}
+ }catch(e){box.innerHTML='<div class="empty">'+esc(e.message)+'</div>'}
+}
+async function bulkCodeAction(action,ids,message){
+ if(!confirm(message))return;
+ try{const result=await adminAction(action,{ids,all:false});alert(result.message||'An kammala aikin.');await loadCodes()}
+ catch(e){alert(e.message)}
+}
 $('generateCode').onclick=async()=>{const b=$('generateCode');const quantity=Number($('codeQuantity').value);if(!Number.isInteger(quantity)||quantity<1||quantity>50){alert('Please enter a whole number from 1 to 50.');return}b.disabled=true;b.textContent='GENERATING…';try{const d=await adminAction('create_code',{quantity,valid_days:Number($('validDays').value)});const codes=d.codes||[];$('newCode').classList.remove('hidden');$('newCode').innerHTML='<div class="codebox"><div class="muted">'+codes.length+' NEW CONFIRMATION CODE(S) · COPY AND SAVE NOW</div><div id="generatedCodes" style="margin-top:10px">'+codes.map((code,i)=>'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #e7ecdf"><b style="font-size:15px;letter-spacing:1px;color:#063d25">'+(i+1)+'. '+esc(code)+'</b><button class="btn btn-light" type="button" data-copy-code="'+i+'">COPY</button></div>').join('')+'</div><div class="muted" style="margin-top:9px">All codes expire '+new Date(d.expires_at).toLocaleDateString('en-NG')+'. Each code can be used once.</div><button class="btn btn-green" id="copyAllCodes" style="margin-top:12px">COPY ALL CODES</button></div>';$('newCode').querySelectorAll('[data-copy-code]').forEach(btn=>btn.onclick=async()=>{await navigator.clipboard.writeText(codes[Number(btn.dataset.copyCode)]);btn.textContent='COPIED'});$('copyAllCodes').onclick=async()=>{await navigator.clipboard.writeText(codes.join('\\n'));$('copyAllCodes').textContent='ALL COPIED'};loadCodes()}catch(e){alert(e.message)}finally{b.disabled=false;b.textContent='GENERATE CODES'}};
 $('refreshCodes').onclick=loadCodes;
 async function findPrint(){const id=$('printId').value.trim();if(!id){$('printResult').textContent='Enter a Student ID.';return}$('printResult').textContent='Searching…';$('printSheet').classList.add('hidden');try{const d=await adminAction('search_students',{query:id});const s=(d.students||[]).find(x=>x.student_id.toLowerCase()===id.toLowerCase());if(!s){$('printResult').textContent='No student found with that Student ID.';return}const p=await adminAction('passport_url',{path:s.passport_path});const fields=[['Student ID',s.student_id],['Student Name',s.student_name],['Father Name',s.father_name],['Gender',s.gender],['Age',s.age],['Country',s.country],['Phone Number',s.phone],['Email',s.email||'Not provided'],['Course',s.course],['Residential Address',s.residential_address],['Registration Date',new Date(s.created_at).toLocaleString('en-NG',{timeZone:'Africa/Lagos'})],['Status',s.status]];$('printFields').innerHTML=fields.map(f=>'<div class="print-field"><small>'+esc(f[0])+'</small><b>'+esc(f[1])+'</b></div>').join('');$('printPhoto').src=p.url;$('printSheet').classList.remove('hidden');$('printResult').textContent='Student found. The printable form is ready below.'}catch(e){$('printResult').textContent=e.message}}
