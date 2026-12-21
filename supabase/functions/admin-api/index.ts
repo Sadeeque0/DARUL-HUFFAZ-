@@ -3,6 +3,11 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const corsHeaders={"Access-Control-Allow-Origin":"https://sadeeque0.github.io","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS"};
 function json(body:unknown,status=200){return new Response(JSON.stringify(body),{status,headers:{...corsHeaders,"Content-Type":"application/json"}})}
 async function sha256(value:string){const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value.trim().toUpperCase()));return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("")}
+function base64UrlEncode(bytes:Uint8Array){let binary="";for(const byte of bytes)binary+=String.fromCharCode(byte);return btoa(binary).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function base64UrlDecode(value:string){const normalized=value.replace(/-/g,"+").replace(/_/g,"/");const binary=atob(normalized+"=".repeat((4-normalized.length%4)%4));return Uint8Array.from(binary,c=>c.charCodeAt(0))}
+async function codeCryptoKey(usages:KeyUsage[]){const encoded=Deno.env.get("CONFIRMATION_CODE_ENCRYPTION_KEY");if(!encoded)throw new Error("Confirmation code recovery is not configured.");const raw=base64UrlDecode(encoded);if(raw.length!==32)throw new Error("Confirmation code encryption key is invalid.");return crypto.subtle.importKey("raw",raw,{name:"AES-GCM"},false,usages)}
+async function encryptCode(code:string){const iv=crypto.getRandomValues(new Uint8Array(12));const key=await codeCryptoKey(["encrypt"]);const encrypted=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(code));return base64UrlEncode(iv)+"."+base64UrlEncode(new Uint8Array(encrypted))}
+async function decryptCode(value:string){const [ivPart,dataPart]=value.split(".");if(!ivPart||!dataPart)throw new Error("Saved code data is invalid.");const key=await codeCryptoKey(["decrypt"]);const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:base64UrlDecode(ivPart)},key,base64UrlDecode(dataPart));return new TextDecoder().decode(plain)}
 function makeCode(){const alphabet="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";const bytes=crypto.getRandomValues(new Uint8Array(9));return "DH-"+Array.from(bytes,b=>alphabet[b%alphabet.length]).join("")}
 function startOfLagosDay(){const d=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Lagos",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());return new Date(d+"T00:00:00+01:00").toISOString()}
 Deno.serve(async(req:Request)=>{
@@ -23,21 +28,23 @@ Deno.serve(async(req:Request)=>{
    const days=Math.max(1,Math.min(365,Number(body.valid_days)||30));
    const quantity=Number(body.quantity??1);
    if(!Number.isInteger(quantity)||quantity<1||quantity>50)return json({error:"You can generate between 1 and 50 codes at a time."},400);
-   const codes:string[]=[];
+   const codes:{code:string;id?:string}[]=[];
    const expiresAt=new Date(Date.now()+days*86400000).toISOString();
    for(let i=0;i<quantity;i++){
     let created=false;
     for(let attempt=0;attempt<3&&!created;attempt++){
      const code=makeCode();
-     const {data:createdRows,error}=await admin.rpc("admin_create_confirmation_code",{p_code_hash:await sha256(code),p_expires_at:expiresAt,p_created_by:userData.user.id});
-     if(!error){const id=createdRows?.[0]?.id;if(!id)throw new Error("The generated code could not be saved.");const {error:secretError}=await admin.from("confirmation_code_secrets").insert({confirmation_code_id:id,code});if(secretError){await admin.rpc("admin_delete_confirmation_codes",{p_ids:[id]});throw secretError}codes.push({code,id});created=true}
+     const encryptedCode=await encryptCode(code);
+     const {data:createdRows,error}=await admin.rpc("admin_create_confirmation_code",{p_code_hash:await sha256(code),p_expires_at:expiresAt,p_created_by:userData.user.id,p_encrypted_code:encryptedCode});
+     if(!error){codes.push({code,id:createdRows?.[0]?.id});created=true}
      else if(!String(error.message??"").toLowerCase().includes("duplicate")&&!String(error.code??"").startsWith("23"))throw error;
     }
     if(!created)throw new Error("Could not generate a unique code. Please retry.");
    }
    return json({success:true,codes:codes.map(x=>x.code),code_ids:codes.map(x=>x.id),quantity:codes.length,expires_at:expiresAt});
   }
-  if(action==="list_codes"){const {data,error}=await admin.rpc("admin_list_confirmation_codes");if(error)throw error;const rows=data??[];const ids=rows.map((x:Record<string,unknown>)=>x.id).filter((x:unknown)=>typeof x==="string");const {data:secrets,error:secretError}=ids.length?await admin.from("confirmation_code_secrets").select("confirmation_code_id,code").in("confirmation_code_id",ids):{data:[],error:null};if(secretError)throw secretError;const byId=new Map((secrets??[]).map((x:Record<string,string>)=>[x.confirmation_code_id,x.code]));return json({success:true,codes:rows.map((x:Record<string,unknown>)=>({...x,code:byId.get(String(x.id))??null}))})}
+  if(action==="list_codes"){const {data,error}=await admin.rpc("admin_list_confirmation_codes");if(error)throw error;return json({success:true,codes:data??[]})}
+  if(action==="get_code"){const id=String(body.id??"").trim();if(!/^[0-9a-f-]{36}$/i.test(id))return json({error:"Invalid confirmation code record."},400);const {data,error}=await admin.rpc("admin_get_confirmation_code",{p_id:id});if(error)throw error;if(!data)return json({error:"Ba a iya dawo da wannan code ba. Wataƙila an ƙirƙire shi kafin kunna sabon tsarin adanawa."},404);return json({success:true,code:await decryptCode(data)})}
   if(action==="disable_code"){const {data,error}=await admin.rpc("admin_disable_confirmation_code",{p_id:body.id});if(error)throw error;return json({success:data===true})}
   if(action==="set_codes_active"||action==="set_codes_inactive"){
    const all=body.all===true;
@@ -51,10 +58,8 @@ Deno.serve(async(req:Request)=>{
    const all=body.all===true;
    const ids=Array.isArray(body.ids)?body.ids.filter((id:string)=>/^[0-9a-f-]{36}$/i.test(id)):null;
    if(!all&&(!ids||!ids.length))return json({error:"Select at least one code."},400);
-   const targetIds=all?((await admin.rpc("admin_list_confirmation_codes")).data??[]).map((x:Record<string,unknown>)=>x.id).filter((x:unknown)=>typeof x==="string"):ids;
    const {data,error}=await admin.rpc("admin_delete_confirmation_codes",{p_ids:all?null:ids});
    if(error)throw error;
-   if(targetIds.length){const {error:secretDeleteError}=await admin.from("confirmation_code_secrets").delete().in("confirmation_code_id",targetIds);if(secretDeleteError)throw secretDeleteError}
    return json({success:true,deleted:data??0,message:(data??0)+" code(s) permanently deleted."});
   }
   if(action==="search_students"){
