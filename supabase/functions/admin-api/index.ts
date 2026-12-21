@@ -30,14 +30,14 @@ Deno.serve(async(req:Request)=>{
     for(let attempt=0;attempt<3&&!created;attempt++){
      const code=makeCode();
      const {data:createdRows,error}=await admin.rpc("admin_create_confirmation_code",{p_code_hash:await sha256(code),p_expires_at:expiresAt,p_created_by:userData.user.id});
-     if(!error){const id=createdRows?.[0]?.id;if(!id)throw new Error("The generated code could not be saved.");const {error:secretError}=await admin.schema("private").from("confirmation_code_secrets").insert({confirmation_code_id:id,code});if(secretError){await admin.rpc("admin_delete_confirmation_codes",{p_ids:[id]});throw secretError}codes.push({code,id});created=true}
+     if(!error){const id=createdRows?.[0]?.id;if(!id)throw new Error("The generated code could not be saved.");const {error:secretError}=await admin.from("confirmation_code_secrets").insert({confirmation_code_id:id,code});if(secretError){await admin.rpc("admin_delete_confirmation_codes",{p_ids:[id]});throw secretError}codes.push({code,id});created=true}
      else if(!String(error.message??"").toLowerCase().includes("duplicate")&&!String(error.code??"").startsWith("23"))throw error;
     }
     if(!created)throw new Error("Could not generate a unique code. Please retry.");
    }
    return json({success:true,codes:codes.map(x=>x.code),code_ids:codes.map(x=>x.id),quantity:codes.length,expires_at:expiresAt});
   }
-  if(action==="list_codes"){const {data,error}=await admin.rpc("admin_list_confirmation_codes");if(error)throw error;const rows=data??[];const ids=rows.map((x:Record<string,unknown>)=>x.id).filter((x:unknown)=>typeof x==="string");const {data:secrets,error:secretError}=ids.length?await admin.schema("private").from("confirmation_code_secrets").select("confirmation_code_id,code").in("confirmation_code_id",ids):{data:[],error:null};if(secretError)throw secretError;const byId=new Map((secrets??[]).map((x:Record<string,string>)=>[x.confirmation_code_id,x.code]));return json({success:true,codes:rows.map((x:Record<string,unknown>)=>({...x,code:byId.get(String(x.id))??null}))})}
+  if(action==="list_codes"){const {data,error}=await admin.rpc("admin_list_confirmation_codes");if(error)throw error;const rows=data??[];const ids=rows.map((x:Record<string,unknown>)=>x.id).filter((x:unknown)=>typeof x==="string");const {data:secrets,error:secretError}=ids.length?await admin.from("confirmation_code_secrets").select("confirmation_code_id,code").in("confirmation_code_id",ids):{data:[],error:null};if(secretError)throw secretError;const byId=new Map((secrets??[]).map((x:Record<string,string>)=>[x.confirmation_code_id,x.code]));return json({success:true,codes:rows.map((x:Record<string,unknown>)=>({...x,code:byId.get(String(x.id))??null}))})}
   if(action==="disable_code"){const {data,error}=await admin.rpc("admin_disable_confirmation_code",{p_id:body.id});if(error)throw error;return json({success:data===true})}
   if(action==="set_codes_active"||action==="set_codes_inactive"){
    const all=body.all===true;
