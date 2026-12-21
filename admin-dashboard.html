@@ -219,6 +219,44 @@ $('adminEmailForm').onsubmit=async e=>{
  const email=$('newAdminEmail').value.trim().toLowerCase(),currentPassword=$('emailCurrentPassword').value;
  const message=$('adminEmailMessage'),button=$('saveAdminEmail');
  message.classList.add('hidden');
- const {data:{user}async function logout(){await sb.auth.signOut();location.href='admin-login.html'}$('logout').onclick=logout;$('logout2').onclick=logout;
+ const originalEmailButton=button.textContent;
+ button.disabled=true;button.textContent='SENDING…';
+ try{
+  const {data:{user},error:userError}=await sb.auth.getUser();
+  if(userError||!user?.email)throw new Error('Ba a iya tabbatar da account ɗinka ba. Ka sake shiga.');
+  if(email===String(user.email).toLowerCase())throw new Error('Wannan email ɗin ne kake amfani da shi yanzu.');
+  const {data:verified,error:verifyError}=await sb.auth.signInWithPassword({email:user.email,password:currentPassword});
+  if(verifyError||verified.user?.id!==user.id)throw new Error('Password ɗin yanzu ba daidai ba ne.');
+  const {error}=await sb.auth.updateUser({email});
+  if(error)throw error;
+  message.textContent='An aika buƙatar canjin email ta Supabase. Duba tsohon email ɗinka ka tabbatar da canjin. Sabon email ba zai fara aiki ba sai an kammala confirmation.';
+  message.classList.remove('hidden');message.style.background='#eaf5eb';message.style.color='#185c2e';
+  $('newAdminEmail').value='';$('emailCurrentPassword').value='';
+ }catch(err){message.textContent=err.message||'An kasa aika saƙon tabbatarwa.';message.classList.remove('hidden')}
+ finally{button.disabled=false;button.textContent=originalEmailButton}
+};
+$('adminPasswordForm').onsubmit=async e=>{
+ e.preventDefault();
+ const currentPassword=$('passwordCurrent').value,password=$('newAdminPassword').value,confirmPassword=$('confirmAdminPassword').value;
+ const message=$('adminPasswordMessage'),button=$('saveAdminPassword');
+ message.classList.add('hidden');
+ if(password.length<10){message.textContent='Sabon password ya zama aƙalla haruffa 10.';message.classList.remove('hidden');return}
+ if(password!==confirmPassword){message.textContent='Sabbin password ba su yi daidai ba.';message.classList.remove('hidden');return}
+ const originalPasswordButton=button.textContent;
+ button.disabled=true;button.textContent='UPDATING…';
+ try{
+  const {data:{user},error:userError}=await sb.auth.getUser();
+  if(userError||!user?.email)throw new Error('Ba a iya tabbatar da account ɗinka ba. Ka sake shiga.');
+  const {data:verified,error:verifyError}=await sb.auth.signInWithPassword({email:user.email,password:currentPassword});
+  if(verifyError||verified.user?.id!==user.id)throw new Error('Password ɗin yanzu ba daidai ba ne.');
+  const {error}=await sb.auth.updateUser({password});
+  if(error)throw error;
+  message.textContent='An canza password cikin nasara. Yi amfani da sabon password a login na gaba.';
+  message.classList.remove('hidden');message.style.background='#eaf5eb';message.style.color='#185c2e';
+  $('passwordCurrent').value='';$('newAdminPassword').value='';$('confirmAdminPassword').value='';
+ }catch(err){message.textContent=err.message||'An kasa canza password.';message.classList.remove('hidden')}
+ finally{button.disabled=false;button.textContent=originalPasswordButton}
+};
+async function logout(){await sb.auth.signOut();location.href='admin-login.html'}$('logout').onclick=logout;$('logout2').onclick=logout;
 (async()=>{const {data:{session}}=await sb.auth.getSession();if(!session){location.replace('admin-login.html');return}$('adminEmail').textContent=session.user.email||'Administrator account';try{await loadStats()}catch(e){alert(e.message);await logout();return}const channel=sb.channel('admin-student-live').on('postgres_changes',{event:'*',schema:'public',table:'students'},()=>{loadStats();if($('students').classList.contains('active'))loadStudents(currentQuery)}).subscribe();})();
 </script></body></html>
