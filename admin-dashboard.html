@@ -213,13 +213,39 @@ async function bulkCodeAction(action,ids,message){
 }
 $('generateCode').onclick=async()=>{const b=$('generateCode');const quantity=Number($('codeQuantity').value);if(!Number.isInteger(quantity)||quantity<1||quantity>50){alert('Please enter a whole number from 1 to 50.');return}b.disabled=true;b.textContent='GENERATING…';try{const d=await adminAction('create_code',{quantity,valid_days:Number($('validDays').value)});const codes=d.codes||[];(d.code_ids||[]).forEach((id,i)=>{if(id&&codes[i])knownCodeValues.set(id,codes[i])});$('newCode').classList.remove('hidden');$('newCode').innerHTML='<div class="codebox"><div class="muted">'+codes.length+' NEW CONFIRMATION CODE(S) · COPY AND SAVE NOW</div><div id="generatedCodes" style="margin-top:10px">'+codes.map((code,i)=>'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #e7ecdf"><b style="font-size:15px;letter-spacing:1px;color:#063d25">'+(i+1)+'. '+esc(code)+'</b><button class="btn btn-light" type="button" data-copy-code="'+i+'">COPY</button></div>').join('')+'</div><div class="muted" style="margin-top:9px">All codes expire '+new Date(d.expires_at).toLocaleDateString('en-NG')+'. Each code can be used once.</div><button class="btn btn-green" id="copyAllCodes" style="margin-top:12px">COPY ALL CODES</button></div>';$('newCode').querySelectorAll('[data-copy-code]').forEach(btn=>btn.onclick=async()=>{await copyText(codes[Number(btn.dataset.copyCode)]);btn.textContent='COPIED'});$('copyAllCodes').onclick=async()=>{await copyText(codes.join('\\n'));$('copyAllCodes').textContent='ALL COPIED'};loadCodes()}catch(e){alert(e.message)}finally{b.disabled=false;b.textContent='GENERATE CODES'}};
 $('refreshCodes').onclick=loadCodes;
-async function findPrint(){const id=$('printId').value.trim();if(!id){$('printResult').textContent='Enter a Student ID.';return}$('printResult').textContent='Searching…';$('printSheet').classList.add('hidden');try{const d=await adminAction('search_students',{query:id});const s=(d.students||[]).find(x=>String(x.student_id||'').toLowerCase()===id.toLowerCase());if(!s){$('printResult').textContent='No student found with that Student ID.';return}const p=await adminAction('passport_url',{path:s.passport_path});const escHtml=v=>esc(v==null||v===''?'—':v);const fields=[['1. Student Name',s.student_name],['2. Surname',s.father_name],['3. Gender',s.gender],['4. Address',s.residential_address||s.address],['5. Level / Class',s.course],['6. Phone Number',s.phone],['7. Email',s.email||'Not provided'],['8. Age',s.age],['9. Date',new Date(s.created_at).toLocaleDateString('en-GB',{timeZone:'Africa/Lagos'})],['10. Student ID',s.student_id]];$('printFields').innerHTML=fields.map(f=>'<div class="print-field"><small>'+escHtml(f[0])+'</small><b>'+escHtml(f[1])+'</b></div>')
+async function findPrint(){
+ const id=$('printId').value.trim();
+ if(!id){$('printResult').textContent='Enter a Student ID.';return}
+ $('printResult').textContent='Searching…';$('printSheet').classList.add('hidden');
+ try{
+  const d=await adminAction('search_students',{query:id});
+  const student=(d.students||[]).find(x=>String(x.student_id||'').toLowerCase()===id.toLowerCase());
+  if(!student){$('printResult').textContent='No student found with that Student ID.';return}
+  const passport=await adminAction('passport_url',{path:student.passport_path});
+  const safe=v=>esc(v==null||v===''?'—':v);
+  const fields=[['1. Student Name',student.student_name],['2. Surname',student.father_name],['3. Gender',student.gender],['4. Address',student.residential_address||student.address],['5. Level / Class',student.course],['6. Phone Number',student.phone],['7. Email',student.email||'Not provided'],['8. Age',student.age],['9. Date',new Date(student.created_at).toLocaleDateString('en-GB',{timeZone:'Africa/Lagos'})],['10. Student ID',student.student_id]];
+  $('printFields').innerHTML=fields.map(f=>'<div class="print-field"><small>'+safe(f[0])+'</small><b>'+safe(f[1])+'</b></div>').join('');
+  $('printPhoto').src=passport.url;
+  $('printPhoto').alt='Student passport photograph';
+  $('printStudentSign').textContent=student.student_name||'';
+  $('printResult').textContent='Student record loaded successfully.';
+  $('printSheet').classList.remove('hidden');
+ }catch(err){$('printResult').textContent=err.message||'Unable to load student form.'}
+}
+$('findPrint').onclick=findPrint;
+$('printId').addEventListener('keydown',e=>{if(e.key==='Enter')findPrint()});
+
+function showAccountMessage(el,message,success=false){
+ el.textContent=message;el.classList.remove('hidden');
+ el.style.background=success?'#eaf5eb':'#fff6df';
+ el.style.color=success?'#185c2e':'#765813';
+}
 $('adminEmailForm').onsubmit=async e=>{
  e.preventDefault();
- const email=$('newAdminEmail').value.trim().toLowerCase(),currentPassword=$('emailCurrentPassword').value;
+ const email=$('newAdminEmail').value.trim().toLowerCase();
+ const currentPassword=$('emailCurrentPassword').value;
  const message=$('adminEmailMessage'),button=$('saveAdminEmail');
  message.classList.add('hidden');
- const originalEmailButton=button.textContent;
  button.disabled=true;button.textContent='SENDING…';
  try{
   const {data:{user},error:userError}=await sb.auth.getUser();
@@ -229,20 +255,20 @@ $('adminEmailForm').onsubmit=async e=>{
   if(verifyError||verified.user?.id!==user.id)throw new Error('Password ɗin yanzu ba daidai ba ne.');
   const {error}=await sb.auth.updateUser({email});
   if(error)throw error;
-  message.textContent='An aika buƙatar canjin email ta Supabase. Duba tsohon email ɗinka ka tabbatar da canjin. Sabon email ba zai fara aiki ba sai an kammala confirmation.';
-  message.classList.remove('hidden');message.style.background='#eaf5eb';message.style.color='#185c2e';
+  showAccountMessage(message,'An aika buƙatar canjin email. Duba tsohon email ɗinka ka tabbatar da canjin. Tsohon email zai ci gaba da aiki har sai Supabase ya kammala confirmation.',true);
   $('newAdminEmail').value='';$('emailCurrentPassword').value='';
- }catch(err){message.textContent=err.message||'An kasa aika saƙon tabbatarwa.';message.classList.remove('hidden')}
- finally{button.disabled=false;button.textContent=originalEmailButton}
+ }catch(err){showAccountMessage(message,err.message||'An kasa aika saƙon tabbatarwa.')}
+ finally{button.disabled=false;button.textContent='SEND EMAIL CONFIRMATION'}
 };
 $('adminPasswordForm').onsubmit=async e=>{
  e.preventDefault();
- const currentPassword=$('passwordCurrent').value,password=$('newAdminPassword').value,confirmPassword=$('confirmAdminPassword').value;
+ const currentPassword=$('passwordCurrent').value;
+ const password=$('newAdminPassword').value;
+ const confirmPassword=$('confirmAdminPassword').value;
  const message=$('adminPasswordMessage'),button=$('saveAdminPassword');
  message.classList.add('hidden');
- if(password.length<10){message.textContent='Sabon password ya zama aƙalla haruffa 10.';message.classList.remove('hidden');return}
- if(password!==confirmPassword){message.textContent='Sabbin password ba su yi daidai ba.';message.classList.remove('hidden');return}
- const originalPasswordButton=button.textContent;
+ if(password.length<10){showAccountMessage(message,'Sabon password ya zama aƙalla haruffa 10.');return}
+ if(password!==confirmPassword){showAccountMessage(message,'Sabbin password ba su yi daidai ba.');return}
  button.disabled=true;button.textContent='UPDATING…';
  try{
   const {data:{user},error:userError}=await sb.auth.getUser();
@@ -251,12 +277,20 @@ $('adminPasswordForm').onsubmit=async e=>{
   if(verifyError||verified.user?.id!==user.id)throw new Error('Password ɗin yanzu ba daidai ba ne.');
   const {error}=await sb.auth.updateUser({password});
   if(error)throw error;
-  message.textContent='An canza password cikin nasara. Yi amfani da sabon password a login na gaba.';
-  message.classList.remove('hidden');message.style.background='#eaf5eb';message.style.color='#185c2e';
+  showAccountMessage(message,'An canza password cikin nasara. Yi amfani da sabon password a login na gaba.',true);
   $('passwordCurrent').value='';$('newAdminPassword').value='';$('confirmAdminPassword').value='';
- }catch(err){message.textContent=err.message||'An kasa canza password.';message.classList.remove('hidden')}
- finally{button.disabled=false;button.textContent=originalPasswordButton}
+ }catch(err){showAccountMessage(message,err.message||'An kasa canza password.')}
+ finally{button.disabled=false;button.textContent='UPDATE PASSWORD'}
 };
-async function logout(){await sb.auth.signOut();location.href='admin-login.html'}$('logout').onclick=logout;$('logout2').onclick=logout;
-(async()=>{const {data:{session}}=await sb.auth.getSession();if(!session){location.replace('admin-login.html');return}$('adminEmail').textContent=session.user.email||'Administrator account';try{await loadStats()}catch(e){alert(e.message);await logout();return}const channel=sb.channel('admin-student-live').on('postgres_changes',{event:'*',schema:'public',table:'students'},()=>{loadStats();if($('students').classList.contains('active'))loadStudents(currentQuery)}).subscribe();})();
+async function logout(){await sb.auth.signOut();location.href='admin-login.html'}
+$('logout').onclick=logout;$('logout2').onclick=logout;
+(async()=>{
+ const {data:{session},error}=await sb.auth.getSession();
+ if(error||!session){location.replace('admin-login.html');return}
+ $('adminEmail').textContent=session.user.email||'Administrator account';
+ try{await loadStats()}catch(e){alert(e.message);await logout();return}
+ sb.channel('admin-student-live').on('postgres_changes',{event:'*',schema:'public',table:'students'},()=>{
+  loadStats();if($('students').classList.contains('active'))loadStudents(currentQuery)
+ }).subscribe();
+})();
 </script></body></html>
