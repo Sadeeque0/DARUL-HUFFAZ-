@@ -51,8 +51,10 @@ Deno.serve(async(req:Request)=>{
    const all=body.all===true;
    const ids=Array.isArray(body.ids)?body.ids.filter((id:string)=>/^[0-9a-f-]{36}$/i.test(id)):null;
    if(!all&&(!ids||!ids.length))return json({error:"Select at least one code."},400);
+   const targetIds=all?((await admin.rpc("admin_list_confirmation_codes")).data??[]).map((x:Record<string,unknown>)=>x.id).filter((x:unknown)=>typeof x==="string"):ids;
    const {data,error}=await admin.rpc("admin_delete_confirmation_codes",{p_ids:all?null:ids});
    if(error)throw error;
+   if(targetIds.length){const {error:secretDeleteError}=await admin.from("confirmation_code_secrets").delete().in("confirmation_code_id",targetIds);if(secretDeleteError)throw secretDeleteError}
    return json({success:true,deleted:data??0,message:(data??0)+" code(s) permanently deleted."});
   }
   if(action==="search_students"){
