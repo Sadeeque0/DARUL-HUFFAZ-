@@ -44,7 +44,15 @@ Deno.serve(async(req:Request)=>{
    return json({success:true,codes:codes.map(x=>x.code),code_ids:codes.map(x=>x.id),quantity:codes.length,expires_at:expiresAt});
   }
   if(action==="list_codes"){const {data,error}=await admin.rpc("admin_list_confirmation_codes");if(error)throw error;return json({success:true,codes:data??[]})}
-  if(action==="get_code"){const id=String(body.id??"").trim();if(!/^[0-9a-f-]{36}$/i.test(id))return json({error:"Invalid confirmation code record."},400);const {data,error}=await admin.rpc("admin_get_confirmation_code",{p_id:id});if(error)throw error;if(!data)return json({error:"Ba a iya dawo da wannan code ba. Wataƙila an ƙirƙire shi kafin kunna sabon tsarin adanawa."},404);return json({success:true,code:await decryptCode(data)})}
+  if(action==="get_code"){
+   const id=String(body.id??"").trim();
+   if(!/^[0-9a-f-]{36}$/i.test(id))return json({error:"Invalid confirmation code record."},400);
+   const {data,error}=await admin.rpc("admin_list_confirmation_codes");
+   if(error)throw error;
+   const record=(data??[]).find((item:Record<string,unknown>)=>item.id===id);
+   if(!record||typeof record.code!=="string"||!record.code)return json({error:"Ba a iya dawo da wannan code ba. Wataƙila an ƙirƙire shi kafin a fara adana ainihin code."},404);
+   return json({success:true,code:record.code});
+  }
   if(action==="disable_code"){const {data,error}=await admin.rpc("admin_disable_confirmation_code",{p_id:body.id});if(error)throw error;return json({success:data===true})}
   if(action==="set_codes_active"||action==="set_codes_inactive"){
    const all=body.all===true;
