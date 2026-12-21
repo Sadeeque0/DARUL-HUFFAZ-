@@ -137,7 +137,7 @@ async function loadCodes(){
    box.innerHTML=toolbar+codes.map(c=>{
     const status=codeStatus(c),label={active:'ACTIVE',used:'USED',revoked:'REVOKED',expired:'EXPIRED'}[status]||status.toUpperCase();
     const color={active:'#e8f5e9;color:#176b35',used:'#e9eef8;color:#385b91',revoked:'#fff0ed;color:#a83226',expired:'#f1f1f1;color:#666'}[status]||'#eee';
-    return '<div class="code-row code-item" data-code-id="'+esc(c.id)+'" data-status="'+status+'" style="position:relative;min-height:62px"><div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1"><input type="checkbox" class="code-select '+(codeSelectionMode?'':'hidden')+'" data-status="'+status+'" value="'+esc(c.id)+'" '+(selectedCodeIds.has(c.id)?'checked':'')+' style="width:18px;height:18px;flex-shrink:0"><div class="code-hold-target" style="min-width:0;flex:1;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:pan-y"><b style="display:inline-block;padding:5px 9px;border-radius:20px;background:'+color+'">'+label+'</b><div style="font-weight:800;letter-spacing:1px;color:#173a29;margin-top:6px">'+(c.code?esc(maskCode(c.code)):'CODE UNAVAILABLE')+'</div><div class="muted" style="margin-top:5px">Created '+new Date(c.created_at).toLocaleDateString('en-NG')+' · Expires '+(c.expires_at?new Date(c.expires_at).toLocaleDateString('en-NG'):'Never')+'</div></div></div><button type="button" class="btn btn-light code-copy-trigger" data-copy-id="'+esc(c.id)+'" style="padding:7px 10px">COPY</button><button type="button" class="btn btn-light code-menu-trigger" data-menu-id="'+esc(c.id)+'" aria-label="More options" style="font-size:20px;padding:5px 12px;min-width:42px">⋮</button></div>'
+    return '<div class="code-row code-item" data-code-id="'+esc(c.id)+'" data-status="'+status+'" style="position:relative;min-height:62px"><div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1"><input type="checkbox" class="code-select '+(codeSelectionMode?'':'hidden')+'" data-status="'+status+'" value="'+esc(c.id)+'" '+(selectedCodeIds.has(c.id)?'checked':'')+' style="width:18px;height:18px;flex-shrink:0"><div class="code-hold-target" style="min-width:0;flex:1;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:pan-y"><b style="display:inline-block;padding:5px 9px;border-radius:20px;background:'+color+'">'+label+'</b><div class="code-value" style="font-weight:800;letter-spacing:1px;color:#173a29;margin-top:6px;overflow-wrap:anywhere">'+(c.code?esc(c.code):'Loading full code…')+'</div><div class="muted" style="margin-top:5px">Created '+new Date(c.created_at).toLocaleDateString('en-NG')+' · Expires '+(c.expires_at?new Date(c.expires_at).toLocaleDateString('en-NG'):'Never')+'</div></div></div><button type="button" class="btn btn-light code-copy-trigger" data-copy-id="'+esc(c.id)+'" style="padding:7px 10px">COPY</button><button type="button" class="btn btn-light code-menu-trigger" data-menu-id="'+esc(c.id)+'" aria-label="More options" style="font-size:20px;padding:5px 12px;min-width:42px">⋮</button></div>'
    }).join('');
    const cancel=$('cancelCodeSelect');if(cancel)cancel.onclick=()=>{codeSelectionMode=false;selectedCodeIds.clear();render()};
    box.querySelectorAll('.code-select').forEach(ch=>ch.onchange=()=>{if(ch.checked)selectedCodeIds.add(ch.value);else selectedCodeIds.delete(ch.value);render()});
@@ -190,6 +190,19 @@ async function loadCodes(){
    });
   }
   render();
+  // Reveal each complete saved code in its own box; keep the per-code COPY action available.
+  codes.forEach(async c=>{
+   try{
+    const value=await getSavedCode(c);
+    const row=Array.from(box.querySelectorAll('.code-item')).find(el=>el.dataset.codeId===String(c.id));
+    const valueBox=row?.querySelector('.code-value');
+    if(valueBox)valueBox.textContent=value;
+   }catch(error){
+    const row=Array.from(box.querySelectorAll('.code-item')).find(el=>el.dataset.codeId===String(c.id));
+    const valueBox=row?.querySelector('.code-value');
+    if(valueBox)valueBox.textContent='CODE UNAVAILABLE';
+   }
+  });
   if(!window.codeOutsideHandler){window.codeOutsideHandler=e=>{if(codeOpenMenu&&!codeOpenMenu.contains(e.target)&&!e.target.closest('.code-menu-trigger'))closeCodeMenu()};document.addEventListener('click',window.codeOutsideHandler);window.codeOutsideHandler=true}
  }catch(e){box.innerHTML='<div class="empty">'+esc(e.message)+'</div>'}
 }
