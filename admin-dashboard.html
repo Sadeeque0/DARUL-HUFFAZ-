@@ -268,7 +268,7 @@ $('adminEmailForm').onsubmit=async e=>{
    showAccountMessage(message,'An aika OTP zuwa tsohon email ɗinka kawai. Ka duba inbox ɗinka ka shigar da lambar OTP.',true);
   }else{
    const otp=$('emailChangeOtp').value.trim();
-   if(!/^\\d{6}$/.test(otp))throw new Error('Shigar da OTP mai lambobi 6.');
+   if(!/^\d{6}$/.test(otp))throw new Error('Shigar da OTP mai lambobi 6.');
    button.textContent='VERIFYING OTP…';
    const {data:verified,error:otpError}=await sb.auth.verifyOtp({email:(await sb.auth.getUser()).data.user.email,token:otp,type:'email'});
    if(otpError||!verified.user)throw new Error('OTP ɗin bai yi daidai ba ko kuma ya ƙare. Ka sake gwadawa.');
