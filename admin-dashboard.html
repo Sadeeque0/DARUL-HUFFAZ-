@@ -270,7 +270,7 @@ $('adminEmailForm').onsubmit=async e=>{
    const otp=$('emailChangeOtp').value.trim();
    if(!/^\d{6}$/.test(otp))throw new Error('Shigar da OTP mai lambobi 6.');
    button.textContent='VERIFYING OTP…';
-   const result=await adminAction('confirm_email_change',{email,otp});
+   const result=await adminAction('confirm_email_change',{email,otp,current_password:currentPassword});
    await sb.auth.refreshSession();
    showAccountMessage(message,'An canza email cikin nasara. Sabon email ɗinka yanzu shi ne email na shiga.',true);
    $('adminEmail').textContent=result.email||email;
