@@ -244,6 +244,7 @@ let emailChangeLinkPending=false,emailChangeLinkSent=false,emailChangeCallbackPr
 (async()=>{
  const params=new URLSearchParams(window.location.search);
  if(params.get('email_change')!=='confirm')return;
+ showTab('settings');
  emailChangeCallbackProcessing=true;
  try{
   const newEmail=String(params.get('new_email')||'').trim().toLowerCase();
