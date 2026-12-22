@@ -243,7 +243,6 @@ $('findPrint').onclick=findPrint;
 $('printId').addEventListener('keydown',e=>{if(e.key==='Enter')findPrint()});
 $('downloadStudentForm').onclick=async()=>{
  const button=$('downloadStudentForm');
- const controls=$('downloadFormControls');
  const sheet=$('printSheet');
  if(sheet.classList.contains('hidden')){ $('printResult').textContent='Da farko nemo ɗalibi domin a samar da fom ɗinsa.'; return; }
  if(typeof html2pdf!=='function'){ $('printResult').textContent='PDF downloader bai samu ba. Duba internet sannan a sake gwadawa.'; return; }
@@ -256,7 +255,7 @@ $('downloadStudentForm').onclick=async()=>{
    margin:[7,7,7,7],
    filename:(safeName||'student-form')+'.pdf',
    image:{type:'jpeg',quality:0.98},
-   html2canvas:{scale:2,useCORS:true,allowTaint:false,backgroundColor:'#ffffff',scrollY:0},
+   html2canvas:{scale:2,useCORS:true,allowTaint:false,backgroundColor:'#ffffff',scrollY:0,onclone:clonedDoc=>{const controls=clonedDoc.getElementById('downloadFormControls');if(controls)controls.remove();}},
    jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
    pagebreak:{mode:['css','legacy']}
   }).from(sheet).save();
