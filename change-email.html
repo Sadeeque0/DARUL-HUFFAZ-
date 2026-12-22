@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#063d25">
+<title>Change Administrator Email | Darul Huffaz</title>
+<style>
+:root{--green:#063d25;--deep:#032719;--green2:#0c5736;--gold:#e7bd4e;--ink:#173a29;--muted:#718176;--line:#e7ecdf;--bg:#f4f7f2;--white:#fff;--red:#9e3428}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 10% 5%,#e9f1e7 0,transparent 35%),var(--bg);color:var(--ink);font-family:Arial,sans-serif;display:flex;flex-direction:column}
+.top{background:linear-gradient(120deg,var(--deep),var(--green2));color:#fff;padding:20px 24px}
+.top-inner{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:15px;font-weight:900;letter-spacing:1px}.brand small{display:block;color:#efd37e;font-size:10px;letter-spacing:2px;margin-top:5px}
+.top a{color:#f5d982;text-decoration:none;font-size:12px;font-weight:700}
+main{width:min(560px,calc(100% - 28px));margin:42px auto;flex:1}
+.card{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,5vw,38px);box-shadow:0 18px 55px #173a2910}
+.mark{width:54px;height:54px;border-radius:17px;background:#edf4eb;color:var(--green);display:grid;place-items:center;font-size:25px;margin-bottom:20px}
+.eyebrow{font-size:10px;letter-spacing:2px;font-weight:900;color:#98751d;text-transform:uppercase}
+h1{font-size:clamp(23px,5vw,30px);line-height:1.2;margin:9px 0 10px;color:var(--deep)}
+.lead{font-size:13px;line-height:1.7;color:var(--muted);margin:0 0 24px}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 25px}
+.step{border:1px solid var(--line);border-radius:12px;padding:11px 12px;color:#849087;font-size:11px;font-weight:800;background:#fafbf9}
+.step span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#edf1eb;margin-right:7px}
+.step.active{border-color:#c5d8c4;background:#f1f7ef;color:var(--green)}
+.step.active span{background:var(--green);color:#fff}
+.info{border:1px solid #e9dfbd;background:#fffaf0;border-radius:14px;padding:15px;margin:16px 0}
+.info small{display:block;color:#88712f;font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px}
+.info strong{display:block;color:var(--deep);font-size:14px;overflow-wrap:anywhere}
+.info p{font-size:11px;color:#786b4a;line-height:1.6;margin:8px 0 0}
+.field{display:flex;flex-direction:column;gap:8px;margin:18px 0}
+label{font-size:11px;font-weight:900;color:var(--ink)}
+input{width:100%;border:1px solid #dfe7dc;border-radius:11px;padding:14px 13px;font-size:14px;color:var(--ink);outline:none;background:#fff}
+input:focus{border-color:#b28a2d;box-shadow:0 0 0 3px #e7bd4e25}
+button,.button-link{width:100%;border:0;border-radius:11px;padding:14px 16px;background:linear-gradient(120deg,var(--green),var(--green2));color:#fff;font-size:12px;font-weight:900;letter-spacing:.4px;cursor:pointer;text-align:center;text-decoration:none;display:block}
+button:disabled{opacity:.6;cursor:wait}
+.secondary{margin-top:11px;background:#edf3eb;color:var(--green)}
+.notice{display:none;border-radius:11px;padding:13px 14px;font-size:12px;line-height:1.6;margin:15px 0}
+.notice.show{display:block}.notice.error{background:#fff0ed;color:var(--red);border:1px solid #f2d3cd}.notice.success{background:#edf7ed;color:#23613a;border:1px solid #d5e9d5}.notice.info-note{background:#f0f5f0;color:#355844;border:1px solid #dce9dc}
+.small-note{font-size:11px;color:var(--muted);line-height:1.7;margin:16px 0 0}
+footer{text-align:center;color:#8b978d;font-size:10px;padding:18px 12px 24px}
+.hidden{display:none!important}
+@media(max-width:480px){.top{padding:16px}.top-inner{align-items:flex-start}.brand{font-size:13px}.top a{font-size:10px}main{margin:24px auto}.card{border-radius:17px}.steps{gap:6px}.step{font-size:10px;padding:9px 7px}.step span{margin-right:4px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner"><div class="brand">DARUL HUFFAZ <small>ONLINE ACADEMY · KANO</small></div><a href="admin-dashboard.html">← BACK TO DASHBOARD</a></div></header>
+<main>
+<section class="card">
+ <div class="mark" aria-hidden="true">✉</div>
+ <div class="eyebrow">Account security</div>
+ <h1 id="pageTitle">Change administrator email</h1>
+ <p class="lead" id="pageLead">We will first verify that you own your current email address. Your new email will not become active until you complete the security check.</p>
+ <div class="steps" aria-label="Email change steps">
+  <div class="step active" id="stepOne"><span>1</span> Verify old email</div>
+  <div class="step" id="stepTwo"><span>2</span> Confirm password</div>
+ </div>
+ <div id="notice" class="notice" role="status" aria-live="polite"></div>
+ <div id="sentPanel" class="hidden">
+  <div class="info"><small>Verification link sent to your old email</small><strong id="oldEmailSent"></strong><p>Buɗe akwatin saƙonka na tsohon email, sannan ka danna sabon verification link ɗin da muka aika. Link ɗin yana aiki na mintuna 10 a wannan matakin.</p></div>
+  <div class="info"><small>New email address</small><strong id="newEmailSent"></strong></div>
+  <p class="small-note">Idan ba ka ga saƙon ba, ka duba Spam/Junk. Kada ka raba verification link ɗin da kowa.</p>
+  <button type="button" class="secondary" id="resendButton">RESEND VERIFICATION LINK</button>
+ </div>
+ <form id="passwordForm" class="hidden">
+  <div class="info"><small>Old email verified</small><strong id="oldEmailVerified"></strong><p>An tabbatar da tsohon email ɗinka. Shigar da password ɗinka na yanzu domin kammala canjin.</p></div>
+  <div class="info"><small>New email address</small><strong id="newEmailVerified"></strong></div>
+  <div class="field"><label for="currentPassword">CURRENT ACCOUNT PASSWORD</label><input id="currentPassword" type="password" autocomplete="current-password" required placeholder="Enter your current password"></div>
+  <button type="submit" id="finishButton">CONFIRM AND CHANGE EMAIL</button>
+  <p class="small-note">Bayan nasara, za a fitar da kai daga account. Ka sake shiga da sabon email da password ɗinka.</p>
+ </form>
+ <div id="successPanel" class="hidden">
+  <div class="notice success show">An canza email ɗinka cikin nasara. Za a fitar da kai daga account yanzu.</div>
+  <a class="button-link" href="admin-login.html">GO TO ADMIN LOGIN</a>
+ </div>
+</section>
+</main>
+<footer>© DARUL HUFFAZ ONLINE ACADEMY · SECURE ADMINISTRATOR AREA</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SB_URL='https://hwtrdyhtmpslxxcnjmlf.supabase.co';
+const SB_KEY='sb_publishable_sPNiZUnfhGkcCmQ_osnwKw_h5TWZhaF';
+const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.sessionStorage}});
+const $=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+const newEmail=String(params.get('new_email')||'').trim().toLowerCase();
+const isCallback=params.get('email_change')==='confirm';
+let oldEmail='';
+function validEmail(value){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)}
+function notice(message,type='info-note'){const el=$('notice');el.textContent=message;el.className='notice show '+type}
+function showStep(step){$('stepOne').classList.toggle('active',step===1);$('stepTwo').classList.toggle('active',step===2);$('sentPanel').classList.toggle('hidden',step!==1);$('passwordForm').classList.toggle('hidden',step!==2)}
+function dashboardReturnUrl(){const url=new URL('admin-dashboard.html',location.href);url.searchParams.set('email_change','confirm');url.searchParams.set('new_email',newEmail);return url.toString()}
+async function currentUser(){const {data,error}=await sb.auth.getUser();if(error)throw error;if(!data.user)throw new Error('Your administrator session is missing. Please sign in again.');return data.user}
+async function sendOldEmailLink(user){
+ const button=$('resendButton');if(button){button.disabled=true;button.textContent='SENDING…'}
+ try{
+  const {error}=await sb.auth.signInWithOtp({email:user.email,options:{shouldCreateUser:false,emailRedirectTo:dashboardReturnUrl()}});
+  if(error)throw error;
+  oldEmail=user.email;
+  $('oldEmailSent').textContent=oldEmail;
+  $('newEmailSent').textContent=newEmail;
+  const cleanUrl=new URL('change-email.html',location.href);cleanUrl.searchParams.set('new_email',newEmail);cleanUrl.searchParams.set('sent','1');
+  history.replaceState({},'',cleanUrl.toString());
+  showStep(1);
+  notice('An aika verification link zuwa tsohon email ɗinka. Ka danna link ɗin da aka aiko maka domin ci gaba.','success');
+ }catch(error){notice(error.message||'An kasa aika verification link. Ka sake gwadawa bayan ɗan lokaci.','error');if(button){button.disabled=false;button.textContent='RESEND VERIFICATION LINK'}}
+ finally{if(button&&button.textContent==='SENDING…'){button.disabled=false;button.textContent='RESEND VERIFICATION LINK'}}
+}
+async function finishEmailChange(event){
+ event.preventDefault();
+ const button=$('finishButton'),password=$('currentPassword').value;
+ if(!password){notice('Shigar da password ɗinka na yanzu.','error');return}
+ button.disabled=true;button.textContent='VERIFYING…';
+ try{
+  const {data,error}=await sb.functions.invoke('admin-api',{body:{action:'confirm_email_change_link',email:newEmail,current_password:password}});
+  if(error){let details=null;try{details=await error.context?.json()}catch{}throw new Error(details?.error||error.message||'An kasa kammala canjin email.')}
+  if(data?.error)throw new Error(data.error);
+  if(data?.success!==true)throw new Error('Ba a tabbatar da nasarar canjin email ba. Ka sake gwadawa.');
+  $('passwordForm').classList.add('hidden');$('sentPanel').classList.add('hidden');$('successPanel').classList.remove('hidden');
+  $('pageTitle').textContent='Email changed successfully';
+  $('pageLead').textContent='Your administrator email address has been updated.';
+  $('stepOne').classList.add('active');$('stepTwo').classList.add('active');
+  try{await sb.auth.signOut({scope:'global'})}catch{try{await sb.auth.signOut({scope:'local'})}catch{}}
+  setTimeout(()=>location.replace('admin-login.html?email_changed=1'),2600);
+ }catch(error){notice(error.message||'An samu matsala wajen canza email.','error')}
+ finally{button.disabled=false;button.textContent='CONFIRM AND CHANGE EMAIL'}
+}
+$('passwordForm').addEventListener('submit',finishEmailChange);
+$('resendButton').addEventListener('click',async()=>{try{const user=await currentUser();await sendOldEmailLink(user)}catch(error){notice(error.message,'error')}});
+(async()=>{
+ if(!validEmail(newEmail)){notice('Sabon email bai dace ba. Ka koma Settings ka sake shigar da shi.','error');$('pageTitle').textContent='Invalid email address';$('pageLead').textContent='Please return to the administrator dashboard and enter a valid new email address.';return}
+ $('newEmailSent').textContent=newEmail;$('newEmailVerified').textContent=newEmail;
+ try{
+  const user=await currentUser();oldEmail=user.email||'';
+  if(!oldEmail)throw new Error('Ba a iya gano tsohon email ɗinka ba. Ka sake shiga.');
+  if(oldEmail.toLowerCase()===newEmail){notice('Wannan email ɗin shi ne email ɗinka na yanzu. Ka shigar da wani daban.','error');return}
+  if(isCallback){
+   $('oldEmailVerified').textContent=oldEmail;
+   $('pageTitle').textContent='Verify your account password';
+   $('pageLead').textContent='Your old email link has been accepted. Enter your current account password to finish changing your email.';
+   showStep(2);
+   notice('An tabbatar da tsohon email ɗinka. Mataki na ƙarshe shi ne tabbatar da password.','success');
+  }else if(params.get('sent')==='1'){
+   $('oldEmailSent').textContent=oldEmail;
+   $('newEmailSent').textContent=newEmail;
+   showStep(1);
+   notice('Ana jiran ka danna verification link ɗin da aka aika zuwa tsohon email ɗinka.','info-note');
+  }else{
+   $('oldEmailSent').textContent=oldEmail;
+   $('newEmailSent').textContent=newEmail;
+   showStep(1);
+   await sendOldEmailLink(user);
+  }
+ }catch(error){
+  notice(error.message||'Ba a iya buɗe tsarin canjin email ba.','error');
+  const link=document.createElement('a');link.href='admin-login.html';link.className='button-link';link.textContent='GO TO ADMIN LOGIN';$('notice').after(link);
+ }
+})();
+</script>
+</body>
+</html>
