@@ -288,7 +288,7 @@ $('adminEmailForm').onsubmit=async e=>{
    const {data:verified,error:verifyError}=await verifier.auth.signInWithPassword({email:user.email,password:currentPassword});
    if(verifyError||verified.user?.id!==user.id)throw new Error('Password ɗin yanzu ba daidai ba ne.');
    button.textContent='SENDING LINK…';
-   const callbackUrl=new URL(window.location.href);
+   const callbackUrl=new URL('https://sadeeque0.github.io/DARUL-HUFFAZ-/admin-dashboard.html');
    callbackUrl.searchParams.set('email_change','confirm');
    callbackUrl.searchParams.set('new_email',email);
    callbackUrl.searchParams.set('old_email',user.email);
