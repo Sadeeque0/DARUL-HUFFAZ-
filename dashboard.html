@@ -1,59 +1,63 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#063d25"><title>Student & Public Portal | Darul Huffaz Online Academy</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap"><style>:root{--green:#063d25;--deep:#032719;--green2:#0c5736;--gold:#e7bd4e;--ink:#173a29;--muted:#718176;--line:#e7ecdf}*{box-sizing:border-box}body{margin:0;background:#f5f8f3;color:var(--ink);font-family:Arial,sans-serif}.top{background:linear-gradient(120deg,var(--deep),var(--green2));color:#fff;padding:18px 22px 42px}.nav,.hero,.main{width:min(1000px,100%);margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;gap:15px}.brand{font-weight:800;letter-spacing:1px}.brand small{display:block;color:#efd37e;font-size:10px;letter-spacing:2px;margin-top:4px}.nav a{color:#f6d77d;text-decoration:none;font-size:12px;font-weight:700}.hero{padding:30px 20px 0}.arabic{font-size:30px;color:#f4d77e;direction:rtl}.hero h1{font-size:clamp(27px,5vw,40px);margin:7px 0}.hero p{color:#d5e6da;line-height:1.7}.main{padding:22px 16px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:16px;box-shadow:0 12px 35px #173a2910}.eyebrow{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:#a17b22;font-weight:800}.panel h2{font-size:21px;margin:6px 0 16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}.info{border:1px solid var(--line);border-radius:13px;padding:17px;background:#fbfcf9}.info h3{margin:0 0 8px;font-size:15px}.info p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;padding:13px 18px;background:linear-gradient(135deg,#f6dc88,#dcae35);color:#153b25;text-decoration:none;font-weight:800;font-size:12px;cursor:pointer}.btn-green{background:var(--green);color:#fff}.btn-light{background:#eef3ed;color:var(--green)}.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.rule{display:flex;gap:10px;padding:13px;background:#f8faf6;border-radius:11px;font-size:12px;line-height:1.6}.rule b{color:#b18a2d}.checkrow{display:flex;gap:10px;align-items:flex-start;background:#f6f8f3;border-radius:10px;padding:13px;font-size:12px;line-height:1.6;margin-top:16px}.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:800;color:#43594a}.field input,.field select,.field textarea{width:100%;border:1px solid #dfe7dc;border-radius:9px;padding:12px 13px;font:13px Arial;background:#fff;color:var(--ink)}.hint{font-size:10px;color:#829086}.photo-preview{width:116px;height:116px;object-fit:cover;border:2px dashed #cbd8c9;border-radius:14px;display:none;margin-top:9px}.steps{display:flex;gap:8px;margin-bottom:20px}.step{flex:1;text-align:center;padding:10px 5px;border-radius:9px;background:#f1f4ee;color:#829086;font-size:10px;font-weight:800}.step.active{background:#e8f2e9;color:var(--green2)}.notice{padding:13px 15px;border-radius:10px;background:#fff6df;color:#765813;font-size:12px;line-height:1.7;margin-top:15px;border:1px solid #f1e2b6}.notice strong{display:block;margin-bottom:3px}.hidden{display:none!important}.footer{text-align:center;color:#839086;font-size:11px;padding:20px}.footer a{color:var(--green2);text-decoration:none;font-weight:700}@media(max-width:600px){.panel{padding:18px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.nav{align-items:flex-start}.actions .btn{flex:1}}
-/* Public portal visual refresh — CSS only */
-:root{--green:#063d25;--deep:#021d13;--green2:#0c5736;--gold:#e7bd4e;--ink:#173a29;--muted:#718176;--line:#e7ecdf}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#063d25"><title>Student & Public Portal | Darul Huffaz Online Academy</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700;800&display=swap"><style>:root{color-scheme:light;--forest:#073b28;--forest-dark:#032519;--forest-mid:#0d6040;--gold:#e5bd62;--gold-light:#f8e8b5;--ink:#183729;--muted:#6f8075;--line:#e3eae1;--paper:#f6f8f3;--white:#fff}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'DM Sans',Arial,sans-serif;background:radial-gradient(ellipse at 12% 8%,#e8f1e7 0,transparent 36%),linear-gradient(180deg,#f7faf5 0%,#f1f6ef 100%);min-height:100vh}
-.top{position:relative;isolation:isolate;overflow:hidden;padding:22px 22px 54px;background:linear-gradient(125deg,#021d13 0%,#063d25 48%,#11633e 100%)}
-.top:before,.top:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(231,189,78,.2);border-radius:50%;pointer-events:none}
-.top:before{width:430px;height:430px;right:-145px;top:-245px}
-.top:after{width:300px;height:300px;left:-180px;bottom:-210px}
-.nav,.hero,.main{width:min(1080px,100%)}
-.nav{padding:4px 0 12px}
-.brand{font-size:15px;letter-spacing:1.8px}
-.brand small{font-size:9px;letter-spacing:2.2px}
-.nav a{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border:1px solid rgba(246,215,125,.35);border-radius:999px;background:#ffffff0c;transition:background .2s,border-color .2s}
-.nav a:hover{background:#ffffff18;border-color:#f6d77d}
-.hero{padding:34px 20px 0}
-.arabic{font-family:'Amiri',serif;font-size:clamp(34px,6vw,48px);line-height:1.35;text-shadow:0 3px 18px #0004}
-.hero h1{font-size:clamp(29px,5vw,44px);font-weight:800;letter-spacing:-1.2px;line-height:1.12;margin:10px 0 12px}
-.hero p{max-width:620px;font-size:14px;color:#d8e9dc;line-height:1.85;margin:0}
-.main{padding:30px 18px 24px}
-.panel{position:relative;border:1px solid rgba(218,229,214,.95);border-radius:22px;padding:clamp(20px,3vw,30px);margin-bottom:20px;box-shadow:0 14px 38px rgba(23,58,41,.07);background:rgba(255,255,255,.94);backdrop-filter:blur(8px);transition:transform .2s,box-shadow .2s}
-.panel:hover{box-shadow:0 18px 44px rgba(23,58,41,.1)}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#9a741e;letter-spacing:1.8px;font-size:10px}
-.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px #e7bd4e24}
-.panel h2{font-size:clamp(19px,3vw,24px);letter-spacing:-.45px;line-height:1.3;margin:9px 0 20px}
-.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:15px}
-.info{position:relative;overflow:hidden;border:1px solid #e5ecdf;border-radius:16px;padding:20px;background:linear-gradient(145deg,#fff 0%,#f8fbf6 100%);transition:transform .2s,border-color .2s,box-shadow .2s}
-.info:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#e7bd4e,#0c5736);opacity:.75}
-.info:hover{transform:translateY(-3px);border-color:#d5e2d1;box-shadow:0 12px 24px rgba(23,58,41,.07)}
-.info h3{font-size:15px;line-height:1.4;margin:0 0 9px;color:#123d28}
-.info p{font-size:13px;line-height:1.8;color:#718176}
-.info p+p{margin-top:16px}
-.btn{min-height:43px;border-radius:11px;padding:12px 18px;font-size:11px;letter-spacing:.35px;box-shadow:0 5px 12px rgba(220,174,53,.18);transition:transform .18s,filter .18s,box-shadow .18s}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.03);box-shadow:0 8px 17px rgba(23,58,41,.13)}
-.btn-green{background:linear-gradient(135deg,#0c5736,#063d25);box-shadow:0 5px 14px rgba(6,61,37,.17)}
-.btn-light{border:1px solid #e2eadf}
-.footer{padding:26px 16px 32px;line-height:1.9;color:#7c8b7e}
-.footer a{padding:3px 5px}
-@media(max-width:600px){
- .top{padding:17px 16px 38px}
- .nav{align-items:center}
- .brand{font-size:13px}
- .brand small{font-size:8px}
- .nav a{font-size:10px;padding:9px 11px}
- .hero{padding:27px 8px 0}
- .hero h1{letter-spacing:-.7px}
- .hero p{font-size:13px}
- .main{padding:20px 12px 18px}
- .panel{padding:19px 16px;border-radius:18px;margin-bottom:15px}
- .panel h2{margin-bottom:16px}
- .grid{grid-template-columns:1fr;gap:11px}
- .info{padding:18px}
- .info:hover{transform:none}
- .btn{width:100%;min-height:45px}
- .info p+p{margin-top:14px}
- .footer{font-size:10px;padding:22px 12px 28px}
-}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans',Arial,sans-serif;background:radial-gradient(ellipse at 8% 12%,#e7f0e5 0,transparent 32%),radial-gradient(ellipse at 94% 62%,#edf2e8 0,transparent 30%),var(--paper);-webkit-font-smoothing:antialiased}
+.top{position:relative;isolation:isolate;overflow:hidden;color:#fff;padding:22px 24px 70px;background:linear-gradient(118deg,#021c13 0%,#063b28 48%,#0e6241 100%)}
+.top:before,.top:after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid rgba(235,201,121,.22);border-radius:50%}
+.top:before{width:560px;height:560px;right:-180px;top:-340px;box-shadow:0 0 0 34px rgba(235,201,121,.025),0 0 0 72px rgba(235,201,121,.02)}
+.top:after{width:390px;height:390px;left:-230px;bottom:-300px;box-shadow:0 0 0 28px rgba(235,201,121,.025)}
+.nav,.hero,.main{width:min(1120px,100%);margin-inline:auto}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:46px}
+.brand{font-size:15px;font-weight:800;letter-spacing:2px;color:#fff}
+.brand small{display:block;margin-top:5px;color:#f0d58d;font-size:9px;font-weight:700;letter-spacing:2.6px}
+.nav a{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border:1px solid rgba(240,213,141,.38);border-radius:999px;background:rgba(255,255,255,.07);color:#f8e6b5;text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.8px;transition:.2s ease}
+.nav a:hover{background:rgba(255,255,255,.15);border-color:var(--gold)}
+.hero{position:relative;padding:66px 20px 0}
+.arabic{font-family:'Amiri',serif;font-size:clamp(42px,7vw,66px);line-height:1.35;color:#f2d78f;direction:rtl;text-align:left;text-shadow:0 4px 24px rgba(0,0,0,.25)}
+.hero h1{max-width:760px;margin:8px 0 16px;color:#fff;font-size:clamp(34px,5.7vw,62px);font-weight:800;letter-spacing:-2.2px;line-height:1.04}
+.hero p{max-width:620px;margin:0;color:#d6e8dc;font-size:15px;line-height:1.9}
+.main{position:relative;margin-top:-25px;padding:0 18px 32px}
+.panel{position:relative;margin:0 0 22px;padding:clamp(23px,3.5vw,36px);overflow:hidden;border:1px solid rgba(222,232,218,.95);border-radius:24px;background:rgba(255,255,255,.97);box-shadow:0 18px 50px rgba(16,54,35,.075)}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#9a762d;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.eyebrow:before{content:"";width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(229,189,98,.16)}
+.panel h2{max-width:780px;margin:12px 0 24px;color:#123c29;font-size:clamp(21px,3.2vw,29px);font-weight:800;letter-spacing:-.8px;line-height:1.25}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:16px}
+.info{position:relative;min-height:148px;padding:23px 22px 21px;overflow:hidden;border:1px solid #e4ebe1;border-radius:18px;background:linear-gradient(145deg,#fff 0%,#f8fbf6 100%);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.info:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,#eacb7d,#16724a)}
+.info:after{content:"";position:absolute;width:100px;height:100px;right:-56px;bottom:-62px;border:1px solid rgba(13,96,64,.08);border-radius:50%;box-shadow:0 0 0 14px rgba(13,96,64,.025),0 0 0 29px rgba(13,96,64,.018);pointer-events:none}
+.info:hover{transform:translateY(-4px);border-color:#cfdfcf;box-shadow:0 14px 30px rgba(16,54,35,.09)}
+.info h3{position:relative;margin:0 0 10px;color:#10412c;font-size:16px;font-weight:800;letter-spacing:-.25px;line-height:1.4}
+.info p{position:relative;margin:0;color:var(--muted);font-size:13px;line-height:1.85}
+.info p+p{margin-top:18px}
+.btn{position:relative;display:inline-flex;min-height:46px;align-items:center;justify-content:center;padding:13px 19px;border:0;border-radius:12px;background:linear-gradient(135deg,#f4dfa5,#dfb64e);box-shadow:0 7px 17px rgba(185,139,44,.18);color:#173a29;text-decoration:none;font-family:inherit;font-size:10px;font-weight:800;letter-spacing:.8px;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.btn:hover{transform:translateY(-2px);filter:saturate(1.08);box-shadow:0 11px 22px rgba(185,139,44,.23)}
+.btn-green{background:linear-gradient(135deg,#116a46,#063b28);box-shadow:0 7px 17px rgba(6,59,40,.2);color:#fff}
+.btn-green:hover{box-shadow:0 11px 22px rgba(6,59,40,.25)}
+.btn-light{border:1px solid #e0e9dd;background:#f0f5ee;color:var(--forest)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.rule{display:flex;align-items:flex-start;gap:11px;padding:15px 16px;border:1px solid #e7ede4;border-radius:13px;background:#f8faf6;color:#53675a;font-size:12px;line-height:1.75}
+.rule b{color:#a47b27}
+.checkrow{display:flex;align-items:flex-start;gap:11px;margin-top:18px;padding:15px 16px;border:1px solid #e6eadc;border-radius:13px;background:#fbf8ed;color:#5c604c;font-size:12px;line-height:1.75}
+.actions{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{color:#405b49;font-size:11px;font-weight:800;letter-spacing:.2px}
+.field input,.field select,.field textarea{width:100%;min-height:46px;padding:13px 14px;border:1px solid #dce6da;border-radius:11px;outline:none;background:#fff;color:var(--ink);font:13px 'DM Sans',Arial,sans-serif;transition:border-color .18s ease,box-shadow .18s ease}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#4c9871;box-shadow:0 0 0 4px rgba(22,114,74,.1)}
+.hint{color:#839186;font-size:10px;line-height:1.6}
+.photo-preview{width:120px;height:120px;object-fit:cover;border:2px dashed #c8d9c8;border-radius:16px;display:none;margin-top:10px}
+.steps{display:flex;gap:9px;margin-bottom:22px}
+.step{flex:1;padding:12px 7px;border:1px solid #e5ebe2;border-radius:11px;background:#f5f7f3;color:#839186;text-align:center;font-size:10px;font-weight:800}
+.step.active{border-color:#cfe2d3;background:#eaf4eb;color:#0d6040}
+.notice{margin-top:17px;padding:15px 17px;border:1px solid #f0e1b5;border-radius:13px;background:#fff8e8;color:#765b22;font-size:12px;line-height:1.8}
+.notice strong{display:block;margin-bottom:4px}
+.hidden{display:none!important}
+.footer{padding:27px 16px 36px;color:#819084;text-align:center;font-size:11px;line-height:2}
+.footer a{padding:4px 6px;color:#0d6040;text-decoration:none;font-weight:800}
+.footer a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid rgba(229,189,98,.75);outline-offset:3px}
+@media(max-width:700px){.top{padding:17px 16px 58px}.nav{align-items:center}.brand{font-size:13px}.brand small{font-size:8px;letter-spacing:2px}.nav a{padding:10px 12px;font-size:9px}.hero{padding:48px 7px 0}.hero h1{font-size:clamp(33px,9vw,46px);letter-spacing:-1.4px}.hero p{font-size:13px;line-height:1.8}.main{padding:0 12px 24px}.panel{padding:23px 17px;border-radius:19px;margin-bottom:16px}.panel h2{margin-bottom:19px}.grid{grid-template-columns:1fr;gap:12px}.info{min-height:0;padding:20px 19px}.info:hover{transform:none}.info p{font-size:13px}.btn{width:100%;min-height:47px}.formgrid{grid-template-columns:1fr;gap:13px}.field.full{grid-column:auto}.actions{gap:9px}.actions .btn{flex:1}.rules{grid-template-columns:1fr}.steps{gap:5px}.step{padding:10px 4px;font-size:9px}.footer{padding:22px 12px 29px;font-size:10px}}
+@media(max-width:370px){.brand{font-size:11px}.nav a{font-size:8px;padding:9px}.hero{padding-top:39px}.panel{padding:20px 14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 </style></head><body><header class="top"><nav class="nav"><div class="brand">DARUL HUFFAZ <small>ONLINE ACADEMY · KANO</small></div><a href="dashboard.html">← PUBLIC DASHBOARD</a></nav><section class="hero"><div class="arabic">دار الحفاظ</div><h1>Student & Public Portal</h1><p>Welcome to Darul Huffaz Online Academy. A place where Qur’anic learning meets academic excellence.</p></section></header><main class="main"><section class="panel"><div class="eyebrow">Welcome to our academy</div><h2>Learn Qur’an. Build Character. Grow with Knowledge.</h2><div class="grid"><article class="info"><h3>Qur’anic Learning</h3><p>Join a learning community dedicated to Qur’anic education, recitation and memorisation.</p></article><article class="info"><h3>Our Mission</h3><p>To make meaningful Qur’anic learning accessible while nurturing discipline, good character and excellence.</p></article><article class="info"><h3>Our Vision</h3><p>To raise a generation grounded in the Qur’an, beneficial knowledge and positive values.</p></article></div></section><section class="panel"><div class="eyebrow">Explore the academy</div><h2>Choose a section</h2><div class="grid"><article class="info"><h3>School Rules</h3><p>Read the academy's general rules and expectations.</p><p><a class="btn btn-green" href="school-rules.html">OPEN SCHOOL RULES</a></p></article><article class="info"><h3>Student Registration</h3><p>Read the registration requirements and apply to join the academy.</p><p><a class="btn" href="registration-rules.html">REGISTER NOW</a></p></article></div></section></main><footer class="footer">© 2026 Darul Huffaz Online Academy · Kano<br><a href="index.html">Home</a> · <a href="dashboard.html">Public Dashboard</a></footer></body></html>
