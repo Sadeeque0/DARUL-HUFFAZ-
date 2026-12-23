@@ -271,6 +271,13 @@ $('adminPasswordForm').onsubmit=async e=>{
  }catch(err){showAccountMessage(message,err.message||'An kasa canza password.')}
  finally{button.disabled=false;button.textContent='UPDATE PASSWORD'}
 };
+function downloadPdfBlob(blob,filename){
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement('a');
+ link.href=url;link.download=filename;link.style.display='none';
+ document.body.appendChild(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
 async function downloadStudentForm(){
  const sheet=$('printSheet');
  if(!sheet||sheet.classList.contains('hidden')){alert('Da farko ka nemo dalibi ta Student ID.');return}
@@ -285,7 +292,8 @@ async function downloadStudentForm(){
  try{
   await Promise.all(Array.from(clone.querySelectorAll('img')).map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.onload=resolve;img.onerror=resolve})));
   const studentId=($('printId').value.trim()||'student-form').replace(/[^a-z0-9_-]/gi,'_');
-  await html2pdf().set({margin:7,filename:'DARUL-HUFFAZ-'+studentId+'.pdf',image:{type:'jpeg',quality:0.98},html2canvas:{scale:2,useCORS:true,allowTaint:false,backgroundColor:'#ffffff',scrollY:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy']}}).from(clone).save();
+  const pdfBlob=await html2pdf().set({margin:7,filename:'DARUL-HUFFAZ-'+studentId+'.pdf',image:{type:'jpeg',quality:0.98},html2canvas:{scale:2,useCORS:true,allowTaint:false,backgroundColor:'#ffffff',scrollY:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy']}}).from(clone).outputPdf('blob');
+  downloadPdfBlob(pdfBlob,'DARUL-HUFFAZ-'+studentId+'.pdf');
  }catch(err){console.error('PDF download failed:',err);alert('An kasa sauke PDF. Ka sake gwadawa.')}
  finally{holder.remove();button.disabled=false;button.textContent=oldText}
 }
