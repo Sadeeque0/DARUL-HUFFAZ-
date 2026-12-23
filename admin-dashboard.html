@@ -287,9 +287,9 @@ async function downloadStudentForm(){
   if(document.fonts&&document.fonts.ready)await document.fonts.ready;
   const studentId=($('printId').value.trim()||'student-form').replace(/[^a-z0-9_-]/gi,'_');
   const canvas=await html2canvas(clone,{scale:2,useCORS:true,allowTaint:false,backgroundColor:'#ffffff',scrollY:0,windowWidth:794});
-  const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('PNG creation failed')),'image/png'));
+  const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('JPG creation failed')),'image/jpeg',0.96));
   const url=URL.createObjectURL(blob),link=document.createElement('a');
-  link.href=url;link.download='DARUL-HUFFAZ-'+studentId+'.png';link.style.display='none';
+  link.href=url;link.download='DARUL-HUFFAZ-'+studentId+'.jpg';link.style.display='none';
   document.body.appendChild(link);link.click();link.remove();
   setTimeout(()=>URL.revokeObjectURL(url),60000);
  }catch(err){console.error('Image download failed:',err);alert('An kasa sauke hoton form. Ka sake gwadawa.')}
