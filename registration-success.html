@@ -96,6 +96,22 @@
  .dh-id{font-size:clamp(10px,1.65vw,12px)}
  .dh-gender{font-size:clamp(15px,2.6vw,18px)}
 }
+
+/* Ensure the complete long Student ID remains visible on phones and desktop */
+.dh-id{
+ left:65%!important;
+ width:31%!important;
+ top:58.75%;
+ font-size:clamp(7px,1.15vw,12px)!important;
+ font-weight:800;
+ letter-spacing:-.25px;
+ white-space:nowrap!important;
+ overflow:visible!important;
+ text-overflow:clip!important;
+}
+@media(max-width:620px){
+ .dh-id{font-size:clamp(7px,2.05vw,9px)!important;letter-spacing:-.3px}
+}
 </style></head><body><main class="wrap"><div class="toolbar"><a href="index.html">← HOME</a><button id="downloadRegistrationPdf" type="button" onclick="downloadRegistrationForm()">SAVE IMAGE TO GALLERY</button></div><div id="content" class="template-holder"><div class="missing"><p>Loading your completed registration form…</p></div></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script>
 async function downloadRegistrationForm(){
  const button=document.getElementById("downloadRegistrationPdf");
