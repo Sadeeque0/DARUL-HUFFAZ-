@@ -33,15 +33,15 @@
 </style></head><body><main class="wrap"><div class="toolbar"><a href="index.html">← HOME</a><button id="downloadRegistrationPdf" type="button" onclick="downloadRegistrationForm()">SAVE IMAGE TO GALLERY</button></div><div id="content" class="template-holder"><div class="missing"><p>Loading your completed registration form…</p></div></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script>
 async function downloadRegistrationForm(){
  const button=document.getElementById("downloadRegistrationPdf");
- const paper=document.getElementById("content");
+ const paper=document.querySelector("#content .form-template");
  if(typeof html2canvas==="undefined"){alert("Image service bai samu ba. Ka kunna internet ka sake gwadawa.");return}
- if(!paper||paper.querySelector(".missing")){alert("Ba a samu cikakken form ba.");return}
+ if(!paper){alert("Ba a samu cikakken form ba.");return}
  const old=button.textContent;
  button.disabled=true;
  button.textContent="PREPARING IMAGE…";
  try{
   const studentId=(JSON.parse(sessionStorage.getItem("dh_registration_success")||"{}").student_id||"student-form").replace(/[^a-z0-9_-]/gi,"_");
-  const canvas=await html2canvas(paper,{scale:2,useCORS:true,allowTaint:false,backgroundColor:"#ffffff",scrollY:0,windowWidth:paper.scrollWidth});
+  await Promise.all(Array.from(paper.querySelectorAll("img")).map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.onload=resolve;img.onerror=resolve})));\n  const canvas=await html2canvas(paper,{scale:2,useCORS:true,allowTaint:false,backgroundColor:"#ffffff",scrollY:0,windowWidth:paper.scrollWidth});
   const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error("JPG creation failed")),"image/jpeg",0.96));
   const url=URL.createObjectURL(blob);
   const link=document.createElement("a");
@@ -57,7 +57,7 @@ async function downloadRegistrationForm(){
  }
 }
 
-function setTemplateValues(d,photo){const put=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=(v==null||v===""?"":String(v))};put("templateName",d.student_name);put("templateSurname",d.surname||d.father_name);put("templateGender",d.gender);put("templateAddress",d.address||d.residential_address);put("templateClass",d.course);put("templatePhone",d.phone);put("templateEmail",d.email);put("templateAge",d.age);const dt=new Date(d.date||d.created_at);put("templateDate",isNaN(dt)?"":dt.toLocaleDateString("en-GB",{timeZone:"Africa/Lagos"}));put("templateId",d.student_id);put("templateFather",d.father_name);put("templateParentPhone",d.parent_phone);put("templateSign",d.student_name);const gender=String(d.gender||"").toLowerCase();put("templateMaleTick",gender.includes("male")&&!gender.includes("female")?"✓":"");put("templateFemaleTick",gender.includes("female")?"✓":"");const p=document.getElementById("templatePhoto");if(p&&photo)p.src=photo;}
+function setTemplateValues(d,photo){const put=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=(v==null||v===""?"":String(v))};put("templateName",d.student_name);put("templateSurname",d.surname||d.father_name);put("templateGender","");put("templateAddress",d.address||d.residential_address);put("templateClass",d.course);put("templatePhone",d.phone);put("templateEmail",d.email);put("templateAge",d.age);const dt=new Date(d.date||d.created_at);put("templateDate",isNaN(dt)?"":dt.toLocaleDateString("en-GB",{timeZone:"Africa/Lagos"}));put("templateId",d.student_id);put("templateFather",d.father_name);put("templateParentPhone",d.parent_phone);put("templateSign",d.student_name);const gender=String(d.gender||"").toLowerCase();put("templateMaleTick",gender.includes("male")&&!gender.includes("female")?"✓":"");put("templateFemaleTick",gender.includes("female")?"✓":"");const p=document.getElementById("templatePhoto");if(p&&photo)p.src=photo;}
 
 const raw=sessionStorage.getItem('dh_registration_success');const root=document.getElementById('content');
 const dhEsc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
