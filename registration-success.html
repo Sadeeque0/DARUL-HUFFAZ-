@@ -82,6 +82,20 @@
 .dh-id{top:59.05%}
 .dh-date-day,.dh-date-month,.dh-date-year{top:59.05%}
 .dh-email{top:51.35%}
+/* Make the Student ID clearer and the gender tick more visible */
+.dh-id{top:58.75%;font-size:clamp(10px,1.65vw,14px);font-weight:800}
+.dh-gender{
+ font-size:clamp(15px,2.6vw,21px);
+ font-weight:900;
+ line-height:1;
+ color:#006b32;
+ text-shadow:0 0 1px #006b32;
+ transform:translateY(-2px);
+}
+@media(max-width:620px){
+ .dh-id{font-size:clamp(10px,1.65vw,12px)}
+ .dh-gender{font-size:clamp(15px,2.6vw,18px)}
+}
 </style></head><body><main class="wrap"><div class="toolbar"><a href="index.html">← HOME</a><button id="downloadRegistrationPdf" type="button" onclick="downloadRegistrationForm()">SAVE IMAGE TO GALLERY</button></div><div id="content" class="template-holder"><div class="missing"><p>Loading your completed registration form…</p></div></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script>
 async function downloadRegistrationForm(){
  const button=document.getElementById("downloadRegistrationPdf");
