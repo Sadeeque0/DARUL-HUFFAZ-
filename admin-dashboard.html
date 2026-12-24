@@ -275,7 +275,33 @@ body{background:#fff!important}
 .layout{display:block;margin:0;padding:0}
 .content{width:100%;max-width:none}
 }
-.student-status-nav{display:flex;gap:8px;overflow-x:auto;padding:8px;margin:0 0 14px;background:#edf3e9;border:1px solid #dce7d8;border-radius:14px;scrollbar-width:thin}.student-status-nav button{flex:0 0 auto;border:1px solid transparent;border-radius:10px;padding:12px 18px;background:transparent;color:#536b59;font-size:11px;font-weight:900;white-space:nowrap;cursor:pointer}.student-status-nav button.active{background:linear-gradient(135deg,#0a4b2c,#063d25);color:#f7df91;border-color:#d9b84f;box-shadow:0 4px 12px #063d2525}.student-status-nav button:focus-visible{outline:2px solid #d9b84f;outline-offset:2px}@media(max-width:600px){.student-status-nav{gap:6px;padding:6px}.student-status-nav button{padding:11px 14px;font-size:10px}}</style></head><body><header class="top"><div class="topin"><div class="brand">DARUL HUFFAZ <small>ADMINISTRATION PORTAL</small></div><div class="topright"><a href="dashboard.html">PUBLIC DASHBOARD</a><button id="logout">LOG OUT</button></div></div></header>
+.student-status-nav{display:flex;gap:8px;overflow-x:auto;padding:8px;margin:0 0 14px;background:#edf3e9;border:1px solid #dce7d8;border-radius:14px;scrollbar-width:thin}.student-status-nav button{flex:0 0 auto;border:1px solid transparent;border-radius:10px;padding:12px 18px;background:transparent;color:#536b59;font-size:11px;font-weight:900;white-space:nowrap;cursor:pointer}.student-status-nav button.active{background:linear-gradient(135deg,#0a4b2c,#063d25);color:#f7df91;border-color:#d9b84f;box-shadow:0 4px 12px #063d2525}.student-status-nav button:focus-visible{outline:2px solid #d9b84f;outline-offset:2px}@media(max-width:600px){.student-status-nav{gap:6px;padding:6px}.student-status-nav button{padding:11px 14px;font-size:10px}}
+/* Premium cream feedback for administrator password changes */
+#adminPasswordMessage.password-feedback{
+ display:flex;align-items:flex-start;gap:12px;
+ padding:15px 16px;margin:14px 0!important;
+ border:1px solid #e5d5ad;border-radius:16px;
+ background:linear-gradient(145deg,#fffdf6 0%,#f5efdf 100%);
+ color:#36533d;box-shadow:0 8px 22px rgba(48,67,39,.08);
+ font-size:13px;line-height:1.55;
+}
+#adminPasswordMessage.password-feedback.hidden{display:none!important}
+#adminPasswordMessage .feedback-icon{
+ flex:0 0 34px;width:34px;height:34px;border-radius:50%;
+ display:grid;place-items:center;font-size:18px;font-weight:900;
+ background:#e8f0e2;color:#17613a;border:1px solid #cbdcc5;
+}
+#adminPasswordMessage.is-error .feedback-icon{
+ background:#fbefdf;color:#9a4b24;border-color:#ebd1b4;
+}
+#adminPasswordMessage .feedback-copy{min-width:0;flex:1}
+#adminPasswordMessage .feedback-title{
+ display:block;margin:0 0 3px;color:#145332;
+ font:700 14px Georgia,serif;letter-spacing:.15px;
+}
+#adminPasswordMessage.is-error .feedback-title{color:#8b4828}
+#adminPasswordMessage .feedback-detail{display:block;color:#596b56;font-size:12px}
+</style></head><body><header class="top"><div class="topin"><div class="brand">DARUL HUFFAZ <small>ADMINISTRATION PORTAL</small></div><div class="topright"><a href="dashboard.html">PUBLIC DASHBOARD</a><button id="logout">LOG OUT</button></div></div></header>
 <div class="layout"><aside class="side"><button class="active" data-tab="overview">▦ Overview</button><button data-tab="students">♙ All Students</button><button data-tab="codes">▣ Confirmation Codes</button><button data-tab="print">▤ Print Student Form</button><button data-tab="bot">✦ DARUL BOT</button><button data-tab="settings">⚙ Settings</button></aside>
 <main class="content">
 <section id="overview" class="section active"><div class="heading"><div><h1>Admin Dashboard</h1><p>School registration overview and live activity.</p></div><span class="tag">LIVE DATA</span></div><div class="stats"><div class="stat"><span>ALL REGISTERED STUDENTS</span><strong id="totalCount">—</strong></div><div class="stat"><span>REGISTERED TODAY · WAT</span><strong id="todayCount">—</strong></div></div><div class="panel"><h2>Today’s Registrations</h2><div id="todayList" class="student-list"><div class="empty">Loading student records…</div></div></div></section>
@@ -504,6 +530,41 @@ $('openEmailChangeForm').onsubmit=e=>{
  if(!email)return;
  location.href='change-email.html?new_email='+encodeURIComponent(email);
 };
+function showAccountMessage(el,message,success=false){
+ const raw=String(message||'');
+ const lower=raw.toLowerCase();
+ let title=success?'Password Changed Successfully':'Password Change Failed';
+ let detail=raw||'An samu matsala. Ka sake gwadawa.';
+ let isSuccess=success;
+ if(!success){
+  if(lower.includes('password ɗin yanzu')||lower.includes('invalid login credentials')||lower.includes('invalid_credentials')||lower.includes('current password')||lower.includes('wrong password')){
+   title='Incorrect Old Password';
+   detail='Tsohon password ɗin da ka shigar bai dace ba. Ka sake dubawa.';
+  }else if(lower.includes('ba su yi daidai')||lower.includes('mismatch')||lower.includes('do not match')){
+   title='Password Mismatch';
+   detail='Sabon password da tabbatarwarsa ba su yi daidai ba.';
+  }else if(lower.includes('network')||lower.includes('failed to fetch')||lower.includes('fetch failed')||lower.includes('internet')||lower.includes('connection')||lower.includes('timeout')){
+   title='Network Connection Error';
+   detail='An samu matsalar network. Ka duba internet ɗinka sannan ka sake gwadawa.';
+  }else if(lower.includes('aƙalla haruffa 10')||lower.includes('at least 10')){
+   title='Password Too Short';
+   detail='Sabon password ya zama aƙalla haruffa 10.';
+  }else if(lower.includes('weak_password')||lower.includes('password should')||lower.includes('password is too weak')){
+   title='Password Not Accepted';
+   detail='Sabon password bai cika ƙa’idar tsaro ba. Ka zaɓi password mai ƙarfi.';
+  }else if(lower.includes('jwt')||lower.includes('not authenticated')||lower.includes('session')){
+   title='Session Expired';
+   detail='Lokacin shiga ya ƙare. Ka sake shiga account ɗinka sannan ka gwada.';
+  }else{
+   title='Unable to Change Password';
+   detail=raw||'An kasa canza password. Ka sake gwadawa.';
+  }
+ }
+ el.className='notice password-feedback '+(isSuccess?'is-success':'is-error');
+ el.setAttribute('role',isSuccess?'status':'alert');
+ el.innerHTML='<span class="feedback-icon" aria-hidden="true">'+(isSuccess?'✓':'!')+'</span><span class="feedback-copy"><strong class="feedback-title">'+esc(title)+'</strong><span class="feedback-detail">'+esc(detail)+'</span></span>';
+ el.classList.remove('hidden');
+}
 $('adminPasswordForm').onsubmit=async e=>{
  e.preventDefault();
  const currentPassword=$('passwordCurrent').value;
