@@ -192,6 +192,89 @@ body{background:radial-gradient(ellipse at 5% 0%,#fffdf7 0,transparent 34%),radi
 .heading h1{font-size:19px}
 .panel h2{font-size:15px}
 }
+
+/* Admin dashboard structure aligned with the public portal navigation and premium academy design */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+:root{--g:#073b28;--d:#032519;--g2:#0d6040;--gold:#e5bd62;--ink:#183729;--muted:#6f8075;--line:#e7ddc5;--bg:#f7f1df}
+@media screen{
+body{min-height:100vh;background:linear-gradient(180deg,#f7f1df 0%,#fffaf0 100%);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.top{position:relative;isolation:isolate;overflow:hidden;min-height:260px;padding:22px 24px 40px;background:radial-gradient(ellipse at 90% 65%,rgba(211,161,65,.22),transparent 23%),radial-gradient(ellipse at 78% 20%,rgba(228,190,99,.13),transparent 34%),linear-gradient(118deg,#021c13 0%,#063b28 48%,#07533a 100%);border:0;box-shadow:none}
+.top:before,.top:after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid rgba(235,201,121,.23);border-radius:50%}
+.top:before{width:590px;height:590px;right:-170px;top:-360px;box-shadow:0 0 0 22px rgba(235,201,121,.035),0 0 0 48px rgba(235,201,121,.025),0 0 0 88px rgba(235,201,121,.018)}
+.top:after{width:420px;height:420px;left:-230px;bottom:-340px;box-shadow:0 0 0 28px rgba(235,201,121,.035),0 0 0 60px rgba(235,201,121,.02)}
+.topin{position:relative;z-index:1;max-width:1120px;min-height:48px}
+.brand{font-size:15px;letter-spacing:2.5px;color:#fff;font-weight:800}
+.brand small{color:#f0d58d;font-size:9px;letter-spacing:2.7px}
+.topright{gap:9px}
+.top a{display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;border:1px solid rgba(240,213,141,.42);border-radius:999px;background:rgba(255,255,255,.07);color:#f8e6b5;font-size:10px;font-weight:800;letter-spacing:.7px}
+.top button{border:1px solid #d8b85f;border-radius:999px;padding:11px 17px;background:linear-gradient(135deg,#f4dfa5,#dfb64e);color:#173a29;font-size:10px;letter-spacing:.7px}
+.topin:after{content:"ADMINISTRATION PORTAL";display:block;margin-top:42px;color:#f1d58d;font-size:10px;font-weight:800;letter-spacing:3px}
+.topin:before{content:"Darul Huffaz · School Management";position:absolute;left:0;top:105px;color:#fff6df;font:700 clamp(27px,4.2vw,43px) Georgia,serif;letter-spacing:-.8px}
+.layout{display:flex;flex-direction:column;gap:0;max-width:1156px;margin:-1px auto 0;padding:0 18px 36px}
+.side{position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:5px;width:100%;height:auto;padding:10px 12px;margin:0 0 22px;border:1px solid #e5d8b8;border-top:0;border-radius:0 0 18px 18px;background:rgba(255,253,246,.97);box-shadow:0 9px 24px rgba(13,52,34,.09);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.side::-webkit-scrollbar{display:none}
+.side button{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:42px;margin:0;padding:0 15px;border:1px solid transparent;border-radius:10px;background:#124b34;color:#fff8e8;text-align:center;font-family:inherit;font-size:10px;font-weight:800;letter-spacing:.15px;white-space:nowrap;transition:background .18s,color .18s,border .18s,transform .18s}
+.side button:hover{background:#1a6546;color:#fff8e8;transform:translateY(-1px)}
+.side button.active{background:linear-gradient(135deg,#fff9e9 0%,#f0dfb7 100%);color:#123d2a;border:1px solid #e2c77f;box-shadow:0 5px 16px rgba(2,28,18,.13),inset 0 1px 0 rgba(255,255,255,.9)}
+.content{width:100%;max-width:1120px;margin:0 auto;min-width:0}
+.heading{align-items:flex-end;padding:8px 2px 17px;margin-bottom:18px;border-bottom:1px solid #e5d9bf}
+.heading h1{color:#123c29;font-family:Georgia,'Times New Roman',serif;font-size:clamp(23px,3vw,31px);letter-spacing:-.6px}
+.heading p{color:#6f8075;line-height:1.7}
+.stats{gap:15px;margin-bottom:18px}
+.side~.content .panel,.panel,.stat{border:1px solid rgba(225,210,166,.78);border-radius:22px;background:linear-gradient(135deg,rgba(255,252,241,.99),rgba(250,244,225,.97));box-shadow:0 13px 35px rgba(98,75,31,.085)}
+.panel{padding:clamp(19px,3vw,29px);margin-bottom:19px}
+.panel h2{color:#123c29;font-family:Georgia,'Times New Roman',serif;font-size:19px;letter-spacing:-.2px}
+.stat{position:relative;overflow:hidden;padding:22px 23px}
+.stat:after{content:"";position:absolute;right:-34px;bottom:-45px;width:130px;height:130px;border:1px solid #c49a3a35;border-radius:50%;box-shadow:0 0 0 16px #c49a3a08,0 0 0 34px #c49a3a06;pointer-events:none}
+.stat span{color:#718176;font-size:10px;letter-spacing:1px}
+.stat strong{color:#0d6040;font-size:34px}
+.toolbar input,.field input,.field select,.field textarea{border:1px solid #e2d8c3;border-radius:12px;background:#fffdf7;color:#183729;padding:13px;font-family:inherit;box-shadow:inset 0 1px 2px rgba(70,55,25,.04)}
+.toolbar input:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:#b99a51;outline:0;box-shadow:0 0 0 4px rgba(229,189,98,.18)}
+.field label{color:#405b49;letter-spacing:.3px}
+.btn,.top button{font-family:inherit;border-radius:12px}
+.btn{min-height:42px;padding:12px 17px;font-size:10px;letter-spacing:.6px}
+.btn-green{background:linear-gradient(135deg,#116a46,#063b28);color:#fff;box-shadow:0 7px 17px rgba(6,59,40,.18)}
+.btn-light{border:1px solid #e0d5bc;background:linear-gradient(135deg,#fffdf7,#f1ead8);color:#124b34}
+.student,.live-match{border:1px solid #e8dec9;border-radius:13px;background:#fffdf7}
+.student:hover,.live-match:hover{background:#f8f4e8;border-color:#d5c18c}
+.codebox{background:linear-gradient(145deg,#fffaf0,#f0f3e8);border:1px dashed #d8bd70;border-radius:15px}
+.tag{background:#f5e9c9;color:#8b6b25;border:1px solid #ead8a7}
+.notice{border:1px solid #ead9ae;border-radius:13px;background:#fff8e8}
+.modalbox{background:linear-gradient(145deg,#fffdf7,#f8f1df);border:1px solid #e4d6b7;border-radius:21px;box-shadow:0 24px 70px #061e1360}
+.profile div{background:#fbf7eb;border:1px solid #e8dec9;border-radius:11px}
+}
+@media(max-width:760px){
+.top{min-height:225px;padding:16px 15px 30px}
+.topin{align-items:center}
+.topin:after{margin-top:36px}
+.topin:before{top:92px;font-size:29px}
+.topright{flex-direction:row;align-items:center;gap:6px}
+.top a,.top button{padding:9px 11px;font-size:9px}
+.layout{padding:0 11px 28px}
+.side{top:0;margin-bottom:15px;padding:8px 9px;border-radius:0 0 14px 14px;gap:4px}
+.side button{min-height:40px;padding:0 12px;font-size:9px}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{padding:16px;border-radius:16px}
+.stat strong{font-size:27px}
+.panel{padding:17px;border-radius:18px;margin-bottom:14px}
+.heading{align-items:flex-start}
+.heading h1{font-size:23px}
+}
+@media(max-width:420px){
+.top{min-height:205px}
+.topin:before{top:88px;font-size:25px}
+.brand{font-size:12px;letter-spacing:1.7px}
+.brand small{font-size:8px;letter-spacing:1.7px}
+.topright{gap:4px}
+.top a,.top button{padding:8px 9px;font-size:8px}
+.side button{padding:0 10px;font-size:9px}
+}
+@media print{
+body{background:#fff!important}
+.top,.side,.heading,.no-print,.modal{display:none!important}
+.layout{display:block;margin:0;padding:0}
+.content{width:100%;max-width:none}
+}
 </style></head><body><header class="top"><div class="topin"><div class="brand">DARUL HUFFAZ <small>ADMINISTRATION PORTAL</small></div><div class="topright"><a href="dashboard.html">PUBLIC DASHBOARD</a><button id="logout">LOG OUT</button></div></div></header>
 <div class="layout"><aside class="side"><button class="active" data-tab="overview">▦ Overview</button><button data-tab="students">♙ All Students</button><button data-tab="codes">▣ Confirmation Codes</button><button data-tab="print">▤ Print Student Form</button><button data-tab="bot">✦ DARUL BOT</button><button data-tab="settings">⚙ Settings</button></aside>
 <main class="content">
