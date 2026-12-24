@@ -42,7 +42,8 @@ async function downloadRegistrationForm(){
  button.textContent="PREPARING IMAGE…";
  try{
   const studentId=(JSON.parse(sessionStorage.getItem("dh_registration_success")||"{}").student_id||"student-form").replace(/[^a-z0-9_-]/gi,"_");
-  await Promise.all(Array.from(paper.querySelectorAll("img")).map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.onload=resolve;img.onerror=resolve})));\n  const canvas=await html2canvas(paper,{scale:2,useCORS:true,allowTaint:false,backgroundColor:"#ffffff",scrollY:0,windowWidth:paper.scrollWidth});
+  await Promise.all(Array.from(paper.querySelectorAll("img")).map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.onload=resolve;img.onerror=resolve})));
+  const canvas=await html2canvas(paper,{scale:2,useCORS:true,allowTaint:false,backgroundColor:"#ffffff",scrollY:0,windowWidth:paper.scrollWidth});
   const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error("JPG creation failed")),"image/jpeg",0.96));
   const url=URL.createObjectURL(blob);
   const link=document.createElement("a");
