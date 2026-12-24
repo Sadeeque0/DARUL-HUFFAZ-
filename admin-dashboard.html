@@ -66,6 +66,35 @@
 
 #printSheet{width:100%;max-width:1024px;margin:16px auto 0;padding:0;background:transparent;border:0;box-shadow:none}
 #printSheet .dh-template{width:100%;max-width:1024px}
+
+/* Precise field alignment and readable student details on the original form */
+.dh-value{
+  font-size:clamp(10px,2vw,17px);
+  line-height:1.12;
+  overflow:visible;
+  text-overflow:clip;
+  text-shadow:0 0 .25px currentColor;
+}
+.dh-name{left:18%;top:32.55%;width:27%}
+.dh-surname{left:76%;top:32.55%;width:19%}
+.dh-address{left:76%;top:39.65%;width:19%}
+.dh-class{left:18%;top:46.55%;width:28%}
+.dh-phone{left:70%;top:46.55%;width:23%}
+.dh-email{left:24%;top:53.35%;width:21%;font-size:clamp(9px,1.65vw,14px)}
+.dh-age{left:68%;top:53.35%;width:23%}
+.dh-date{left:21%;top:60.55%;width:25%}
+.dh-id{left:70%;top:60.55%;width:24%;font-size:clamp(9px,1.7vw,14px)}
+.dh-father{left:18%;top:72.25%;width:28%}
+.dh-parent{left:77%;top:72.25%;width:18%;font-size:clamp(9px,1.7vw,14px)}
+.dh-student-sign{left:18%;top:89.9%;width:28%;text-align:center;font-size:clamp(10px,1.9vw,16px)}
+.dh-gender{font-size:clamp(11px,2vw,16px);line-height:1}
+@media(max-width:620px){
+ .dh-value{font-size:clamp(10px,2vw,14px)}
+ .dh-email,.dh-id,.dh-parent{font-size:clamp(9px,1.7vw,12px)}
+ .dh-student-sign{font-size:clamp(10px,1.9vw,13px)}
+ .dh-gender{font-size:clamp(11px,2vw,14px)}
+}
+
 </style></head><body><header class="top"><div class="topin"><div class="brand">DARUL HUFFAZ <small>ADMINISTRATION PORTAL</small></div><div class="topright"><a href="dashboard.html">PUBLIC DASHBOARD</a><button id="logout">LOG OUT</button></div></div></header>
 <div class="layout"><aside class="side"><button class="active" data-tab="overview">▦ Overview</button><button data-tab="students">♙ All Students</button><button data-tab="codes">▣ Confirmation Codes</button><button data-tab="print">▤ Print Student Form</button><button data-tab="settings">⚙ Settings</button></aside>
 <main class="content">
