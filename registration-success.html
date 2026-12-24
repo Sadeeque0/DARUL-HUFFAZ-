@@ -20,7 +20,7 @@
 
 .dh-template{position:relative;width:100%;max-width:1024px;margin:0 auto;line-height:1;overflow:hidden;background:#fff}
 .dh-template>img.dh-bg{display:block;width:100%;height:auto}
-.dh-value{position:absolute;color:#073f1d;font-family:Georgia,serif;font-size:1.45%;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dh-value{position:absolute;color:#073f1d;font-family:Georgia,serif;font-size:clamp(7px,1.45vw,15px);font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dh-photo{position:absolute;left:76%;top:5.4%;width:17.7%;height:15.2%;object-fit:cover;border-radius:3px}
 .dh-name{left:18%;top:32.4%;width:28%}.dh-surname{left:62%;top:32.4%;width:29%}
 .dh-gender{left:16%;top:39.6%;font-size:2.1%}.dh-address{left:62%;top:39.6%;width:29%}
@@ -29,7 +29,8 @@
 .dh-date{left:21%;top:60.5%;width:24%}.dh-id{left:70%;top:60.5%;width:22%}
 .dh-father{left:18%;top:72.2%;width:28%}.dh-parent{left:68%;top:72.2%;width:23%}
 .dh-student-sign{left:18%;top:91.7%;width:27%;text-align:center}
-@media(max-width:620px){.dh-value{font-size:1.45%}}
+@media(max-width:620px){.dh-value{font-size:clamp(7px,1.45vw,12px)}}
+#content.paper{padding:0;border:0;overflow:hidden}
 </style></head><body><main class="wrap"><div class="toolbar"><a href="index.html">← HOME</a><button id="downloadRegistrationPdf" type="button" onclick="downloadRegistrationForm()">SAVE IMAGE TO GALLERY</button></div><div id="content" class="template-holder"><div class="missing"><p>Loading your completed registration form…</p></div></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script>
 async function downloadRegistrationForm(){
  const button=document.getElementById("downloadRegistrationPdf");
@@ -63,6 +64,6 @@ const raw=sessionStorage.getItem('dh_registration_success');const root=document.
 const dhEsc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 if(!raw){root.innerHTML='<div class="missing"><h2>Registration record not found</h2><p>Please return to registration if you have not completed it.</p><a href="registration.html">Go to registration</a></div>'}
 else{try{const d=JSON.parse(raw);const date=new Date(d.date||Date.now());const dateText=isNaN(date)?'—':date.toLocaleDateString('en-GB',{timeZone:'Africa/Lagos'});
-root.innerHTML='<div class="success">✓ REGISTRATION SUCCESSFUL — WELCOME TO DARUL HUFFAZ</div><div class="dh-template"><img class="dh-bg" src="https://raw.githubusercontent.com/Sadeeque0/DARUL-HUFFAZ-/main/IMG-20261223-WA0094.webp" alt="Official Darul Huffaz student registration form"><img class="dh-photo" src="'+dhEsc(d.photo||'')+'" alt="Student passport"><span class="dh-value dh-name">'+dhEsc(d.student_name||'—')+'</span><span class="dh-value dh-surname">'+dhEsc(d.father_name||'—')+'</span><span class="dh-value dh-gender">'+(String(d.gender||'').toLowerCase().includes('male')?'✓':'')+'</span><span class="dh-value dh-address">'+dhEsc(d.address||'—')+'</span><span class="dh-value dh-class">'+dhEsc(d.course||'—')+'</span><span class="dh-value dh-phone">'+dhEsc(d.phone||'—')+'</span><span class="dh-value dh-email">'+dhEsc(d.email||'—')+'</span><span class="dh-value dh-age">'+dhEsc(d.age||'—')+'</span><span class="dh-value dh-date">'+dhEsc(dateText)+'</span><span class="dh-value dh-id">'+dhEsc(d.student_id||'—')+'</span><span class="dh-value dh-father">'+dhEsc(d.father_name||'—')+'</span><span class="dh-value dh-parent">'+dhEsc(d.parent_phone||'—')+'</span><span class="dh-value dh-student-sign">'+dhEsc(d.student_name||'')+'</span></div>';
+root.innerHTML='<div class="success">✓ REGISTRATION SUCCESSFUL — WELCOME TO DARUL HUFFAZ</div><div class="dh-template"><img class="dh-bg" src="https://raw.githubusercontent.com/Sadeeque0/DARUL-HUFFAZ-/main/IMG-20261223-WA0094.webp" alt="Official Darul Huffaz student registration form"><img class="dh-photo" src="'+dhEsc(d.photo||'')+'" alt="Student passport"><span class="dh-value dh-name">'+dhEsc(d.student_name||'—')+'</span><span class="dh-value dh-surname">'+dhEsc(d.father_name||'—')+'</span><span class="dh-value dh-gender" style="left:'+( /^(male|m|namiji)$/.test(String(d.gender||'').trim().toLowerCase())?'16%':'33%')+'">'+( /^(male|m|namiji|female|f|mace)$/.test(String(d.gender||'').trim().toLowerCase())?'✓':'')+'</span><span class="dh-value dh-address">'+dhEsc(d.address||'—')+'</span><span class="dh-value dh-class">'+dhEsc(d.course||'—')+'</span><span class="dh-value dh-phone">'+dhEsc(d.phone||'—')+'</span><span class="dh-value dh-email">'+dhEsc(d.email||'—')+'</span><span class="dh-value dh-age">'+dhEsc(d.age||'—')+'</span><span class="dh-value dh-date">'+dhEsc(dateText)+'</span><span class="dh-value dh-id">'+dhEsc(d.student_id||'—')+'</span><span class="dh-value dh-father">'+dhEsc(d.father_name||'—')+'</span><span class="dh-value dh-parent">'+dhEsc(d.parent_phone||'—')+'</span><span class="dh-value dh-student-sign">'+dhEsc(d.student_name||'')+'</span></div>';
 }catch(e){root.innerHTML='<div class="missing"><h2>Unable to display registration record</h2><a href="registration.html">Return to registration</a></div>'}}
 </script></body></html>
