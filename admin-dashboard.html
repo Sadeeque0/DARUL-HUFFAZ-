@@ -53,7 +53,7 @@
 .print-sheet{width:100%;max-width:900px;aspect-ratio:auto;padding:0;border:0;border-radius:0;background:transparent;overflow:visible}.print-sheet:before{display:none}.print-sheet .form-template{width:100%}.print-sheet .no-print{position:relative;text-align:center}.print-sheet .form-value{color:#123f24}@media print{.print-sheet{max-width:none}.print-sheet .no-print{display:none!important}}
 .dh-template{position:relative;width:100%;max-width:1024px;margin:0 auto;line-height:1;overflow:hidden;background:#fff}
 .dh-template>img.dh-bg{display:block;width:100%;height:auto}
-.dh-value{position:absolute;color:#073f1d;font-family:Georgia,serif;font-size:1.45%;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dh-value{position:absolute;color:#073f1d;font-family:Georgia,serif;font-size:clamp(7px,1.45vw,15px);font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dh-photo{position:absolute;left:76%;top:5.4%;width:17.7%;height:15.2%;object-fit:cover;border-radius:3px}
 .dh-name{left:18%;top:32.4%;width:28%}.dh-surname{left:62%;top:32.4%;width:29%}
 .dh-gender{left:16%;top:39.6%;font-size:2.1%}.dh-address{left:62%;top:39.6%;width:29%}
@@ -62,7 +62,7 @@
 .dh-date{left:21%;top:60.5%;width:24%}.dh-id{left:70%;top:60.5%;width:22%}
 .dh-father{left:18%;top:72.2%;width:28%}.dh-parent{left:68%;top:72.2%;width:23%}
 .dh-student-sign{left:18%;top:91.7%;width:27%;text-align:center}
-@media(max-width:620px){.dh-value{font-size:1.45%}}
+@media(max-width:620px){.dh-value{font-size:clamp(7px,1.45vw,12px)}}
 
 #printSheet{width:100%;max-width:1024px;margin:16px auto 0;padding:0;background:transparent;border:0;box-shadow:none}
 #printSheet .dh-template{width:100%;max-width:1024px}
@@ -266,7 +266,7 @@ function setTemplateValues(d,photo){const put=(id,v)=>{const el=document.getElem
   set('dhClass',student.course);set('dhPhone',student.phone);set('dhEmail',student.email||'—');set('dhAge',student.age);
   set('dhDate',new Date(student.created_at).toLocaleDateString('en-GB',{timeZone:'Africa/Lagos'}));set('dhId',student.student_id);
   set('dhFather',student.father_name);set('dhParent',student.parent_phone);set('dhStudentSign',student.student_name);
-  set('dhGender',String(student.gender||'').toLowerCase().includes('male')?'✓':'');
+  const gender=String(student.gender||'').trim().toLowerCase();set('dhGender',/^(male|m|namiji|female|f|mace)$/.test(gender)?'✓':'');$('dhGender').style.left=/^(male|m|namiji)$/.test(gender)?'16%':'33%';
   $('printPhoto').src=passport.url;$('printPhoto').alt='Student passport photograph';
   $('printResult').textContent='Official student form loaded successfully.';$('printSheet').classList.remove('hidden');
  }catch(err){$('printResult').textContent=err.message||'Unable to load student form.'}
