@@ -117,6 +117,20 @@
 .dh-id{top:59.05%}
 .dh-date-day,.dh-date-month,.dh-date-year{top:59.05%}
 .dh-email{top:51.35%}
+/* Make the Student ID clearer and the gender tick more visible */
+.dh-id{top:58.75%;font-size:clamp(10px,1.65vw,14px);font-weight:800}
+.dh-gender{
+ font-size:clamp(15px,2.6vw,21px);
+ font-weight:900;
+ line-height:1;
+ color:#006b32;
+ text-shadow:0 0 1px #006b32;
+ transform:translateY(-2px);
+}
+@media(max-width:620px){
+ .dh-id{font-size:clamp(10px,1.65vw,12px)}
+ .dh-gender{font-size:clamp(15px,2.6vw,18px)}
+}
 </style></head><body><header class="top"><div class="topin"><div class="brand">DARUL HUFFAZ <small>ADMINISTRATION PORTAL</small></div><div class="topright"><a href="dashboard.html">PUBLIC DASHBOARD</a><button id="logout">LOG OUT</button></div></div></header>
 <div class="layout"><aside class="side"><button class="active" data-tab="overview">▦ Overview</button><button data-tab="students">♙ All Students</button><button data-tab="codes">▣ Confirmation Codes</button><button data-tab="print">▤ Print Student Form</button><button data-tab="settings">⚙ Settings</button></aside>
 <main class="content">
