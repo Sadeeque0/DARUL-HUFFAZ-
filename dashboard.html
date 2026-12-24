@@ -129,4 +129,26 @@ body{background:#f7f1df!important;color:#173d2b!important}
 <script id="nav-final-controller">
 (()=>{const navs=[...document.querySelectorAll('nav.public-nav')];navs.slice(1).forEach(n=>n.remove());const current=(location.pathname.split('/').filter(Boolean).pop()||'dashboard.html').toLowerCase();document.querySelectorAll('nav.public-nav .nav-item').forEach(a=>{const target=(a.getAttribute('href')||'').split('/').filter(Boolean).pop().toLowerCase();const active=target===current;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');a.style.setProperty('background',active?'linear-gradient(135deg,#fff9e9 0%,#f0dfb7 100%)':'#124b34','important');a.style.setProperty('color',active?'#123d2a':'#fff8e8','important');a.style.setProperty('border',active?'1px solid #e2c77f':'1px solid rgba(255,255,255,.16)','important');a.style.setProperty('box-shadow',active?'0 5px 16px rgba(2,28,18,.18),inset 0 1px 0 rgba(255,255,255,.9)':'none','important');});})();
 </script>
+
+<style id="darul-bot-widget-style">
+#darulBotLauncher{position:fixed;right:20px;bottom:20px;z-index:9998;width:58px;height:58px;border:2px solid #f4dc99;border-radius:50%;background:linear-gradient(145deg,#0b6845,#032d1e);color:#ffe7a2;box-shadow:0 8px 24px #001b1270;display:none;align-items:center;justify-content:center;font-size:27px;font-weight:900;cursor:pointer}
+#darulBotPopup{position:fixed;right:18px;bottom:90px;z-index:9999;width:min(390px,calc(100vw - 28px));height:min(620px,72vh);min-height:360px;background:#fffdf6;border:1px solid #d9bd70;border-radius:18px;box-shadow:0 18px 55px #001b1250;overflow:hidden;display:none;flex-direction:column}
+#darulBotPopup.open{display:flex}
+#darulBotBar{height:48px;flex:0 0 48px;padding:0 13px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(110deg,#032d1e,#0b6845);color:#ffe7a2;font:800 12px 'DM Sans',Arial,sans-serif;letter-spacing:.6px}
+#darulBotClose{width:32px;height:32px;border:0;border-radius:50%;background:#ffffff20;color:#fff;font-size:21px;cursor:pointer}
+#darulBotFrame{width:100%;height:calc(100% - 48px);border:0;background:#fff}
+@media(max-width:480px){#darulBotLauncher{right:14px;bottom:14px;width:54px;height:54px}#darulBotPopup{right:10px;bottom:78px;width:calc(100vw - 20px);height:72vh;min-height:320px}}
+</style>
+<button id="darulBotLauncher" type="button" aria-label="Open Darul Bot" title="DARUL BOT">✦</button>
+<section id="darulBotPopup" role="dialog" aria-label="Darul Bot" aria-modal="false"><div id="darulBotBar"><span>✦ DARUL BOT · ONLINE ASSISTANT</span><button id="darulBotClose" type="button" aria-label="Close bot">×</button></div>
+<iframe id="darulBotFrame" title="Darul Huffaz AI Assistant" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads" allow="microphone; clipboard-read; clipboard-write"></iframe></section>
+<script id="darul-bot-public-controller">
+(()=>{const url='https://hwtrdyhtmpslxxcnjmlf.supabase.co/rest/v1/darul_bot_settings?select=iframe_src,enabled&id=eq.true&enabled=eq.true&limit=1';
+const key='sb_publishable_sPNiZUnfhGkcCmQ_osnwKw_h5TWZhaF';const launcher=document.getElementById('darulBotLauncher'),popup=document.getElementById('darulBotPopup'),frame=document.getElementById('darulBotFrame');
+const close=()=>{popup.classList.remove('open');launcher.setAttribute('aria-expanded','false')};
+launcher.addEventListener('click',()=>{popup.classList.toggle('open');launcher.setAttribute('aria-expanded',popup.classList.contains('open')?'true':'false')});
+document.getElementById('darulBotClose').addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+fetch(url,{headers:{apikey:key,Authorization:'Bearer '+key}}).then(r=>{if(!r.ok)throw new Error('Bot config unavailable');return r.json()}).then(rows=>{const row=Array.isArray(rows)?rows[0]:null;if(!row||row.enabled!==true||typeof row.iframe_src!=='string')return;const safe=new URL(row.iframe_src);if(safe.protocol!=='https:'||!safe.hostname)return;frame.src=safe.toString();launcher.style.display='flex';launcher.setAttribute('aria-expanded','false')}).catch(()=>{});
+})();
+</script>
 </body></html>
