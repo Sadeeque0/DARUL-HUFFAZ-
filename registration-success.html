@@ -17,6 +17,19 @@
 .form-tick{position:absolute;z-index:3;color:#07532e;font-weight:900;font-size:clamp(10px,1.5vw,17px);line-height:1}
 .fv-male{left:15.8%;top:39.1%}.fv-female{left:33.1%;top:39.1%}
 @media(max-width:600px){.form-value{font-size:clamp(6px,1.65vw,10px)}.form-tick{font-size:clamp(8px,1.8vw,11px)}}
+
+.dh-template{position:relative;width:100%;max-width:1024px;margin:0 auto;line-height:1;overflow:hidden;background:#fff}
+.dh-template>img.dh-bg{display:block;width:100%;height:auto}
+.dh-value{position:absolute;color:#073f1d;font-family:Georgia,serif;font-size:1.45%;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dh-photo{position:absolute;left:76%;top:5.4%;width:17.7%;height:15.2%;object-fit:cover;border-radius:3px}
+.dh-name{left:18%;top:32.4%;width:28%}.dh-surname{left:62%;top:32.4%;width:29%}
+.dh-gender{left:16%;top:39.6%;font-size:2.1%}.dh-address{left:62%;top:39.6%;width:29%}
+.dh-class{left:18%;top:46.5%;width:28%}.dh-phone{left:68%;top:46.5%;width:23%}
+.dh-email{left:17%;top:53.4%;width:27%}.dh-age{left:68%;top:53.4%;width:23%}
+.dh-date{left:21%;top:60.5%;width:24%}.dh-id{left:70%;top:60.5%;width:22%}
+.dh-father{left:18%;top:72.2%;width:28%}.dh-parent{left:68%;top:72.2%;width:23%}
+.dh-student-sign{left:18%;top:91.7%;width:27%;text-align:center}
+@media(max-width:620px){.dh-value{font-size:1.45%}}
 </style></head><body><main class="wrap"><div class="toolbar"><a href="index.html">← HOME</a><button id="downloadRegistrationPdf" type="button" onclick="downloadRegistrationForm()">SAVE IMAGE TO GALLERY</button></div><div id="content" class="template-holder"><div class="missing"><p>Loading your completed registration form…</p></div></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script>
 async function downloadRegistrationForm(){
  const button=document.getElementById("downloadRegistrationPdf");
@@ -45,7 +58,11 @@ async function downloadRegistrationForm(){
 }
 
 function setTemplateValues(d,photo){const put=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=(v==null||v===""?"":String(v))};put("templateName",d.student_name);put("templateSurname",d.surname||d.father_name);put("templateGender",d.gender);put("templateAddress",d.address||d.residential_address);put("templateClass",d.course);put("templatePhone",d.phone);put("templateEmail",d.email);put("templateAge",d.age);const dt=new Date(d.date||d.created_at);put("templateDate",isNaN(dt)?"":dt.toLocaleDateString("en-GB",{timeZone:"Africa/Lagos"}));put("templateId",d.student_id);put("templateFather",d.father_name);put("templateParentPhone",d.parent_phone);put("templateSign",d.student_name);const gender=String(d.gender||"").toLowerCase();put("templateMaleTick",gender.includes("male")&&!gender.includes("female")?"✓":"");put("templateFemaleTick",gender.includes("female")?"✓":"");const p=document.getElementById("templatePhoto");if(p&&photo)p.src=photo;}
+
 const raw=sessionStorage.getItem('dh_registration_success');const root=document.getElementById('content');
-if(!raw){root.innerHTML='<div class="missing"><h2>Registration record not found</h2><p>Please return to the registration page if you have not completed registration.</p><a href="registration.html">Go to registration</a></div>'}
-else{try{const d=JSON.parse(raw);root.className='template-holder';root.innerHTML='<div class="success">✓ REGISTRATION SUCCESSFUL — WELCOME TO DARUL HUFFAZ</div><div class="form-template"><img class="template-bg" src="IMG-20261223-WA0094.webp" alt="Official student registration form template"><img id="templatePhoto" class="form-photo" src="" alt="Student passport photograph"><span id="templateName" class="form-value fv-name"></span><span id="templateSurname" class="form-value fv-surname"></span><span id="templateGender" class="form-value fv-gender"></span><span id="templateAddress" class="form-value fv-address"></span><span id="templateClass" class="form-value fv-class"></span><span id="templatePhone" class="form-value fv-phone"></span><span id="templateEmail" class="form-value fv-email"></span><span id="templateAge" class="form-value fv-age"></span><span id="templateDate" class="form-value fv-date"></span><span id="templateId" class="form-value fv-id"></span><span id="templateFather" class="form-value fv-father"></span><span id="templateParentPhone" class="form-value fv-parent-phone"></span><span id="templateSign" class="form-value fv-sign"></span><span id="templateMaleTick" class="form-tick fv-male"></span><span id="templateFemaleTick" class="form-tick fv-female"></span></div>';setTemplateValues(d,d.photo); }catch(e){root.innerHTML='<div class="missing"><h2>Unable to display registration record</h2><a href="registration.html">Return to registration</a></div>'}}
+const dhEsc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if(!raw){root.innerHTML='<div class="missing"><h2>Registration record not found</h2><p>Please return to registration if you have not completed it.</p><a href="registration.html">Go to registration</a></div>'}
+else{try{const d=JSON.parse(raw);const date=new Date(d.date||Date.now());const dateText=isNaN(date)?'—':date.toLocaleDateString('en-GB',{timeZone:'Africa/Lagos'});
+root.innerHTML='<div class="success">✓ REGISTRATION SUCCESSFUL — WELCOME TO DARUL HUFFAZ</div><div class="dh-template"><img class="dh-bg" src="https://raw.githubusercontent.com/Sadeeque0/DARUL-HUFFAZ-/main/IMG-20261223-WA0094.webp" alt="Official Darul Huffaz student registration form"><img class="dh-photo" src="'+dhEsc(d.photo||'')+'" alt="Student passport"><span class="dh-value dh-name">'+dhEsc(d.student_name||'—')+'</span><span class="dh-value dh-surname">'+dhEsc(d.father_name||'—')+'</span><span class="dh-value dh-gender">'+(String(d.gender||'').toLowerCase().includes('male')?'✓':'')+'</span><span class="dh-value dh-address">'+dhEsc(d.address||'—')+'</span><span class="dh-value dh-class">'+dhEsc(d.course||'—')+'</span><span class="dh-value dh-phone">'+dhEsc(d.phone||'—')+'</span><span class="dh-value dh-email">'+dhEsc(d.email||'—')+'</span><span class="dh-value dh-age">'+dhEsc(d.age||'—')+'</span><span class="dh-value dh-date">'+dhEsc(dateText)+'</span><span class="dh-value dh-id">'+dhEsc(d.student_id||'—')+'</span><span class="dh-value dh-father">'+dhEsc(d.father_name||'—')+'</span><span class="dh-value dh-parent">'+dhEsc(d.parent_phone||'—')+'</span><span class="dh-value dh-student-sign">'+dhEsc(d.student_name||'')+'</span></div>';
+}catch(e){root.innerHTML='<div class="missing"><h2>Unable to display registration record</h2><a href="registration.html">Return to registration</a></div>'}}
 </script></body></html>
