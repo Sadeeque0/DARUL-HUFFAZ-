@@ -139,6 +139,37 @@ body{background:#f7f1df!important;color:#173d2b!important}
 #darulBotFrame{width:100%;height:calc(100% - 48px);border:0;background:#fff}
 @media(max-width:480px){#darulBotLauncher{right:14px;bottom:14px;width:54px;height:54px}#darulBotPopup{right:10px;bottom:78px;width:calc(100vw - 20px);height:72vh;min-height:320px}}
 </style>
+<style id="darul-bot-launcher-premium">
+#darulBotLauncher{
+  width:auto!important;height:58px!important;min-width:148px!important;
+  padding:0 20px 0 17px!important;gap:10px!important;
+  border:1px solid rgba(255,232,170,.95)!important;border-radius:999px!important;
+  background:linear-gradient(115deg,#073b28 0%,#0b7049 58%,#0b563a 100%)!important;
+  color:#ffe7a2!important;box-shadow:0 9px 28px rgba(2,35,23,.34),0 0 0 5px rgba(229,189,98,.13),inset 0 1px 0 rgba(255,255,255,.16)!important;
+  display:none;align-items:center;justify-content:center;gap:10px;
+  font-size:25px!important;line-height:1!important;letter-spacing:0!important;
+  animation:darulBotFloat 3s ease-in-out infinite, darulBotGlow 2.4s ease-in-out infinite;
+}
+#darulBotLauncher::after{
+  content:"AI Chat";display:inline-block;color:#fff8e8;
+  font:800 13px 'DM Sans',Arial,sans-serif;letter-spacing:.35px;white-space:nowrap;
+}
+#darulBotLauncher::before{
+  content:"";position:absolute;top:7px;right:9px;width:9px;height:9px;
+  border-radius:50%;background:#8ff0a7;border:2px solid #075137;
+  box-shadow:0 0 0 0 rgba(143,240,167,.65);animation:darulBotOnline 1.8s infinite;
+}
+#darulBotLauncher:hover{transform:translateY(-3px) scale(1.025);filter:brightness(1.08)}
+#darulBotLauncher:focus-visible{outline:3px solid #e8c66f;outline-offset:5px}
+@keyframes darulBotFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes darulBotGlow{0%,100%{box-shadow:0 9px 28px rgba(2,35,23,.34),0 0 0 5px rgba(229,189,98,.11),inset 0 1px 0 rgba(255,255,255,.16)}50%{box-shadow:0 11px 32px rgba(2,35,23,.4),0 0 0 8px rgba(229,189,98,.17),inset 0 1px 0 rgba(255,255,255,.2)}}
+@keyframes darulBotOnline{0%{box-shadow:0 0 0 0 rgba(143,240,167,.65)}70%{box-shadow:0 0 0 7px rgba(143,240,167,0)}100%{box-shadow:0 0 0 0 rgba(143,240,167,0)}}
+@media(max-width:480px){
+ #darulBotLauncher{right:14px!important;bottom:14px!important;min-width:137px!important;height:54px!important;padding:0 17px 0 14px!important}
+ #darulBotLauncher::after{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){#darulBotLauncher{animation:none!important}#darulBotLauncher::before{animation:none!important}}
+</style>
 <button id="darulBotLauncher" type="button" aria-label="Open Darul Bot" title="DARUL BOT">✦</button>
 <section id="darulBotPopup" role="dialog" aria-label="Darul Bot" aria-modal="false"><div id="darulBotBar"><span>✦ DARUL BOT · ONLINE ASSISTANT</span><button id="darulBotClose" type="button" aria-label="Close bot">×</button></div>
 <iframe id="darulBotFrame" title="Darul Huffaz AI Assistant" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads" allow="microphone; clipboard-read; clipboard-write"></iframe></section>
